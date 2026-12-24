@@ -1,0 +1,855 @@
+/* ============================================================
+   Weddings & Events page (Figma frame "EVENTS AND WEDDING")
+   ============================================================ */
+
+.wed-hero {
+  position: relative;
+  height: 903px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.wed-hero > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wed-hero .grad-v {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(0, 0, 0, .85) 0%, rgba(0, 0, 0, .35) 45%, rgba(0, 0, 0, .55) 100%);
+}
+
+.wed-hero .grad-h {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, .55) 0%, rgba(0, 0, 0, .25) 50%, rgba(0, 0, 0, .55) 100%);
+}
+
+.wed-hero .inner {
+  position: relative;
+  width: 1440px;
+  max-width: 100%;
+  padding: 80px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.wed-hero h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 56px;
+  line-height: 80px;
+  letter-spacing: -1.12px;
+  color: var(--white);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, .45);
+}
+
+.wed-hero h1 .gold {
+  color: var(--gold);
+}
+
+.wed-hero .sub {
+  margin: 0;
+  max-width: 920px;
+  font-size: 15px;
+  line-height: 24px;
+  color: rgba(255, 255, 255, .85);
+}
+
+.wed-hero .cta {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-top: 16px;
+}
+
+.wed-hero .cta .btn {
+  gap: 10px;
+  padding: 0 24px;
+  border-radius: 4px;
+  font-size: 12px;
+  letter-spacing: .9px;
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, .12);
+  border-color: rgba(255, 255, 255, .55);
+  color: var(--white);
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, .22);
+}
+
+.trust-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 125px;
+  background: rgba(0, 0, 0, .55);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 18px 48px;
+  color: var(--white);
+  font-size: 13px;
+}
+
+.trust-bar .t {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.trust-bar .t img {
+  width: 16px;
+  height: 16px;
+}
+
+.trust-bar .dot {
+  color: var(--gold);
+}
+
+/* ---------- three ways to celebrate ---------- */
+
+.events-band {
+  background: var(--white);
+  padding: var(--section-y) 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+  /* clip, not hidden: stops the entrance travel from making a horizontal
+     scrollbar while still letting the hover lift and its shadow overflow */
+  overflow-x: clip;
+}
+
+/* ---------- three-card entrance: resting state before the timeline runs ----------
+   Mirrored by script.js, which clears the attribute so the cards can never
+   stay stranded if GSAP is unavailable. */
+
+.event-cards[data-cards-state="pending"] .event-card {
+  opacity: 0;
+}
+
+/* GSAP writes transform every frame during the entrance, and the card's own
+   hover transition would try to interpolate each of those writes over .5s —
+   so motion is handed to GSAP outright until the timeline finishes. */
+.event-cards[data-cards-state="pending"] .event-card,
+.event-cards[data-cards-state="running"] .event-card {
+  transition: none;
+}
+
+.center-head {
+  width: 672px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.center-head.wide {
+  width: 1344px;
+}
+
+.center-head h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 43px;
+  letter-spacing: -0.72px;
+  color: var(--dark);
+}
+
+.center-head p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 26px;
+  color: var(--muted);
+  max-width: 880px;
+}
+
+.event-cards {
+  display: flex;
+  gap: 40px;
+  width: 1344px;
+  max-width: 100%;
+}
+
+.event-card {
+  position: relative;
+  flex: 1 0 0;
+  min-width: 0;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  text-align: center;
+  transition:
+    transform .5s cubic-bezier(.22, 1, .36, 1),
+    background-color .5s cubic-bezier(.22, 1, .36, 1),
+    border-color .5s cubic-bezier(.22, 1, .36, 1),
+    box-shadow .5s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* the copy and the two hairline frames fade to their on-maroon values
+   over the same curve, so the card reads as one object changing state */
+.event-card h3,
+.event-card p,
+.event-card .cap,
+.event-card .ic,
+.event-card .shot img {
+  transition:
+    color .5s cubic-bezier(.22, 1, .36, 1),
+    border-color .5s cubic-bezier(.22, 1, .36, 1),
+    background-color .5s cubic-bezier(.22, 1, .36, 1);
+}
+
+@media (hover: hover) {
+  .event-card:hover {
+    /* lifts above its neighbours once it outgrows its slot */
+    z-index: 2;
+    transform: translateY(-10px) scale(1.025);
+    background: var(--red);
+    border-color: var(--red-dark);
+    box-shadow: 0 26px 50px -18px rgba(33, 27, 24, .5);
+  }
+
+  .event-card:hover h3,
+  .event-card:hover .cap {
+    color: var(--white);
+  }
+
+  .event-card:hover p {
+    color: rgba(255, 255, 255, .86);
+  }
+
+  .event-card:hover .shot img {
+    border-color: rgba(250, 247, 242, .32);
+  }
+
+  /* the medallion keeps its ivory disc so the gold glyph stays legible */
+  .event-card:hover .ic {
+    border-color: rgba(250, 247, 242, .55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .event-card,
+  .event-card:hover {
+    transform: none;
+  }
+}
+
+.event-card .shot {
+  padding: 14px;
+}
+
+.event-card .shot img {
+  width: 100%;
+  /* fluid, so the whole card clears the viewport below the sticky header */
+  height: clamp(200px, 16vw, 248px);
+  object-fit: cover;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.event-card .body {
+  padding: 24px 22px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.event-card .ic {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.event-card h3 {
+  margin: 0 0 10px;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 28px;
+  color: var(--dark);
+}
+
+.event-card p {
+  margin: 0 0 14px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--muted);
+  max-width: 312px;
+}
+
+.event-card .cap {
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--dark);
+}
+
+/* ---------- venues ---------- */
+
+.venues-band {
+  background: var(--cream);
+  padding: var(--section-y) 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+  /* the cards rise into place; clip rather than hidden so nothing vertical
+     is cut off while they travel */
+  overflow-x: clip;
+}
+
+.venues-grid {
+  display: flex;
+  gap: 32px;
+  width: 1344px;
+  max-width: 100%;
+  padding: 0 32px;
+}
+
+/* entrance: resting state before script.js takes over, so no card can flash
+   in place first. Dropped once GSAP holds them. */
+.venues-grid[data-cards-state="pending"] .venue { opacity: 0; }
+
+.venues-grid[data-cards-state="pending"] .venue,
+.venue.is-entering { transition: none; }
+
+.venue {
+  flex: 1 0 0;
+  min-width: 0;
+  background: var(--white);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.venue > .shot {
+  height: 224px;
+}
+
+.venue > .shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.venue .body {
+  padding: 24px;
+}
+
+.venue h3 {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 28px;
+  color: var(--dark);
+}
+
+.venue .cap {
+  font-size: 13px;
+  color: var(--amber);
+  font-weight: 600;
+}
+
+.venue .lists {
+  display: flex;
+  gap: 16px;
+  margin: 16px 0;
+  padding: 17px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.venue .lists > div {
+  flex: 1 0 0;
+  min-width: 0;
+}
+
+.venue .lists h4 {
+  margin: 0 0 8px;
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: .6px;
+  color: var(--dark);
+}
+
+.venue .lists ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.venue .lists li {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--muted);
+}
+
+.venue .link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: .9px;
+  color: var(--red);
+}
+
+/* ---------- private palace experience ---------- */
+
+.private-band {
+  background: var(--white);
+  padding: var(--section-y) 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.private-band .wrap {
+  width: 100%;
+  max-width: 1280px;
+  padding: 0 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+}
+
+.feature-cards {
+  display: flex;
+  gap: 24px;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.feature-card {
+  width: 286px;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 13px;
+}
+
+.feature-card > .shot {
+  height: 176px;
+  margin-bottom: 16px;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.feature-card > .shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.feature-card .ttl {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 0 8px;
+}
+
+.feature-card .ttl img {
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  flex: none;
+}
+
+.feature-card h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--ink);
+}
+
+.feature-card p {
+  margin: 12px 8px 8px;
+  font-size: 13px;
+  line-height: 19.5px;
+  color: var(--muted);
+}
+
+/* ---------- photo gallery ---------- */
+
+.photo-band {
+  background: var(--cream);
+  padding: 97px 0;
+  display: flex;
+  justify-content: center;
+}
+
+.photo-band .wrap {
+  width: 100%;
+  max-width: 1280px;
+  padding: 0 32px;
+}
+
+.photo-band h2 {
+  margin: 10px 0 8px;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 43px;
+  letter-spacing: -0.32px;
+  color: var(--dark);
+}
+
+.photo-band .lede {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--muted);
+}
+
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 24px 0 32px;
+  flex-wrap: wrap;
+}
+
+.filters button {
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  background: var(--white);
+  padding: 7px 17px;
+  font-size: 12px;
+  color: var(--body);
+  transition: background-color .15s ease, color .15s ease;
+}
+
+.filters button:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.filters button.is-active {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--white);
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: 190px 190px;
+  gap: 16px;
+}
+
+.photo-grid figure {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+/* entrance: resting state before script.js takes over, so no tile can flash
+   in place first. Dropped once GSAP holds them. */
+.photo-grid[data-cards-state="pending"] figure { opacity: 0; }
+
+.photo-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-grid .tall {
+  grid-row: span 2;
+}
+
+.photo-grid .wide {
+  grid-column: span 2;
+}
+
+.photo-grid figure.is-hidden {
+  display: none;
+}
+
+/* ---------- event enquiry CTA ---------- */
+
+.wed-cta {
+  background: var(--white);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 48px;
+  padding: var(--section-y) 112px;
+}
+
+.wed-cta .left {
+  width: 478px;
+  flex: none;
+  padding-top: 31px;
+}
+
+.wed-cta .kicker-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.wed-cta .kicker-row i {
+  width: 24px;
+  height: 1px;
+  background: var(--red);
+}
+
+.wed-cta .kicker-row span {
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.wed-cta h2 {
+  margin: 0 0 24px;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 56px;
+  line-height: 80px;
+  letter-spacing: -1.12px;
+  color: var(--dark);
+}
+
+.wed-cta .left p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--muted);
+}
+
+.wed-cta .sketch {
+  margin-top: 32px;
+  width: 100%;
+  opacity: .5;
+}
+
+.event-form {
+  width: 689px;
+  flex: none;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 41px;
+  box-shadow: 0 20px 45px -25px rgba(24, 22, 21, .45);
+}
+
+.event-form .group {
+  margin-bottom: 24px;
+}
+
+.event-form label.lab,
+.event-form .lab {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--body);
+}
+
+.event-form .lab.caps {
+  font-weight: 700;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+  color: var(--dark);
+}
+
+.radio-row {
+  display: flex;
+  gap: 12px;
+}
+
+.radio-row label {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px;
+  font-size: 13px;
+  color: var(--body);
+  cursor: pointer;
+}
+
+.radio-row input {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  position: relative;
+  flex: none;
+}
+
+.radio-row input:checked {
+  border-color: var(--red);
+}
+
+.radio-row input:checked::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 9999px;
+  background: var(--red);
+}
+
+.radio-row label:has(input:checked) {
+  border-color: var(--red);
+  color: var(--dark);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 16px;
+}
+
+/* radios are their own 16px control: the text-field styling below would
+   stretch them to the full row width and push the label out of its box */
+.event-form input:not([type="radio"]),
+.event-form select,
+.event-form textarea {
+  width: 100%;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 11px 13px;
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--body);
+  outline: none;
+}
+
+.event-form textarea {
+  height: 70px;
+  resize: vertical;
+}
+
+.event-form input:not([type="radio"]):focus,
+.event-form select:focus,
+.event-form textarea:focus {
+  border-color: var(--red);
+}
+
+/* keyboard users still need to see which option has focus */
+.radio-row input:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+.event-form .submit {
+  width: 100%;
+  height: 48px;
+  margin-top: 24px;
+  background: var(--red);
+  color: var(--white);
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: .9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 6px 14px -8px rgba(139, 38, 30, .8);
+}
+
+.event-form .submit:hover {
+  background: var(--red-dark);
+}
+
+.event-form .note {
+  margin: 16px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 16.5px;
+  color: var(--muted);
+}
+
+.event-form .note img {
+  width: 9px;
+  height: 10px;
+}
+
+.event-form .status {
+  margin: 12px 0 0;
+  min-height: 16px;
+  font-size: 12px;
+  color: var(--red);
+  text-align: center;
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 1200px) {
+  .wed-hero { height: auto; padding: 120px 0; }
+  .wed-hero h1 { font-size: 36px; line-height: 50px; }
+  .trust-bar { position: static; margin-top: 32px; flex-wrap: wrap; }
+
+  .event-cards, .venues-grid { flex-direction: column; width: 100%; padding: 0; }
+  /* once stacked, "flex: 1 0 0" means flex-basis:0 on the HEIGHT, which
+     collapses every card to a couple of pixels — size them to content */
+  .event-card, .venue { flex: 0 0 auto; }
+  .feature-cards { flex-wrap: wrap; justify-content: center; }
+  .feature-card { width: calc(50% - 12px); }
+
+  .photo-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+  .photo-grid .tall, .photo-grid .wide { grid-row: auto; grid-column: auto; height: 220px; }
+
+  .wed-cta { flex-direction: column; padding: var(--section-y) 48px; }
+  .wed-cta .left, .event-form { width: 100%; }
+  .wed-cta h2 { font-size: 36px; line-height: 50px; }
+}
+
+@media (max-width: 760px) {
+  .events-band, .venues-band, .wed-cta { padding-left: 20px; padding-right: 20px; }
+  .photo-band .wrap, .private-band .wrap { padding: 0 20px; }
+  .wed-hero .cta { flex-direction: column; width: 100%; }
+  .wed-hero .cta .btn { width: 100%; }
+  .center-head h2 { font-size: 26px; line-height: 34px; }
+  .feature-card { width: 100%; }
+  .form-grid { grid-template-columns: 1fr; }
+  .radio-row { flex-direction: column; }
+  .event-form { padding: 24px; }
+}

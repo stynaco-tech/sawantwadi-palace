@@ -1,0 +1,125 @@
+/* ============================================================
+   Sawantwadi Palace — draw-on palace loading screen
+   Brand red #8b261e (rgb 139,38,30) on cream #faf7f2
+   ============================================================ */
+
+.palace-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: var(--cream, #faf7f2);
+  transition: opacity .6s ease, visibility .6s ease;
+}
+
+.palace-loader[hidden] {
+  display: none;
+}
+
+.palace-loader.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.pl-stage-wrap {
+  width: min(78vw, 760px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  transform: scale(.985);
+  transition: transform .9s cubic-bezier(.22, .61, .36, 1);
+}
+
+.palace-loader.is-settled .pl-stage-wrap {
+  transform: scale(1);
+}
+
+/* ---------- the drawing ---------- */
+.pl-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.pl-ink path {
+  fill: none;
+  stroke: var(--red, #8b261e);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.pl-fill path {
+  stroke: none;
+}
+
+.pl-fill--red path {
+  fill: var(--red, #8b261e);
+}
+
+.pl-fill--ivory path {
+  fill: var(--cream, #faf7f2);
+}
+
+.pl-fill {
+  opacity: 0;
+}
+
+/* ---------- caption + progress ---------- */
+.pl-meta {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.pl-label {
+  font-family: var(--serif, "Cinzel", Georgia, serif);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: var(--red, #8b261e);
+  margin: 0;
+  text-align: center;
+}
+
+.pl-bar {
+  position: relative;
+  width: min(260px, 60%);
+  height: 2px;
+  background: rgba(139, 38, 30, .18);
+  overflow: hidden;
+}
+
+.pl-bar i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--red, #8b261e);
+}
+
+.pl-pct {
+  font-family: var(--sans, "Plus Jakarta Sans", Arial, sans-serif);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  color: var(--muted, #716c65);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  .pl-stage-wrap { width: 88vw; gap: 22px; }
+  .pl-label { font-size: 10px; letter-spacing: .2em; }
+}
+
+/* ---------- reduced motion: show the finished palace, no drawing ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .pl-stage-wrap { transition: none; transform: none; }
+  .palace-loader { transition: opacity .2s linear, visibility .2s linear; }
+}

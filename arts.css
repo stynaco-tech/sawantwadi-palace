@@ -1,0 +1,555 @@
+/* Art & Heritage Page (Figma node 1:35163) */
+
+.arts-page {
+  background: var(--cream);
+}
+
+/* ========== HERO SECTION ========== */
+.arts-hero {
+  position: relative;
+  background: #181615;
+  overflow: hidden;
+  padding: 128px 48px 112px;
+}
+
+.arts-hero-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.arts-hero-backdrop img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  opacity: 0.42;
+  filter: grayscale(100%) contrast(1.06);
+  transform: scale(1.04);
+}
+
+.arts-hero-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #17110e 0%, rgba(23, 17, 14, 0.85) 50%, rgba(23, 17, 14, 0.15) 100%);
+  z-index: 1;
+}
+
+.arts-hero-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #17110e 0%, rgba(23, 17, 14, 0) 55%);
+  z-index: 2;
+}
+
+.arts-hero-inner {
+  position: relative;
+  z-index: 3;
+  max-width: 1248px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.arts-hero h1 {
+  margin: 0;
+  max-width: 829px;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(36px, 4.2vw, 56px);
+  line-height: 1.42;
+  letter-spacing: -1.12px;
+  color: #ffffff;
+}
+
+.arts-hero h1 span {
+  color: var(--gold);
+}
+
+.arts-hero-desc {
+  margin: 0;
+  max-width: 829px;
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 25.6px;
+  color: #f3e5c8;
+}
+
+.arts-pillars-row {
+  margin-top: 8px;
+  padding-top: 33px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+  max-width: 680px;
+}
+
+.arts-pillar-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.arts-pillar-badge img {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.arts-pillar-text {
+  font-family: var(--sans);
+  font-size: 12px;
+  line-height: 16.5px;
+  color: #d8d2c9;
+}
+
+.arts-pillar-text strong {
+  display: block;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+/* ========== CONTENT SECTIONS ========== */
+.arts-band {
+  position: relative;
+  padding: var(--section-y) 48px;
+  background: var(--cream);
+  overflow: hidden;
+}
+
+.arts-split {
+  max-width: 1216px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 576px 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+/* entrance: resting state before script.js takes over, so the row cannot
+   flash in place first. The attribute is dropped once GSAP holds the blocks. */
+.arts-split[data-split-state="pending"] > * { opacity: 0; }
+
+.arts-split--reverse {
+  grid-template-columns: 1fr 574px;
+}
+
+.arts-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.arts-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.arts-eyebrow .line {
+  width: 32px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.arts-eyebrow span {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 16.5px;
+  letter-spacing: 2.75px;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.arts-copy h2,
+.arts-artisans-head h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1.24;
+  letter-spacing: -0.32px;
+  color: #181615;
+}
+
+.arts-copy p {
+  margin: 0;
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 25.6px;
+  color: #857b74;
+}
+
+.arts-copy--lacquer p {
+  color: #68615b;
+}
+
+/* Flourish Ornament */
+.arts-flourish {
+  width: 100%;
+  padding-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.arts-flourish .line {
+  width: 45px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.6;
+}
+
+.arts-flourish img {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+/* Gallery Frames */
+.arts-frame-toggle {
+  position: relative;
+  width: 100%;
+  height: 482px;
+  overflow: hidden;
+  border: 0;
+  padding: 0;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.arts-frame-toggle img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.arts-frame-toggle img.is-secondary {
+  opacity: 0;
+}
+
+.arts-frame-toggle.is-alt img.is-primary {
+  opacity: 0;
+}
+
+.arts-frame-toggle.is-alt img.is-secondary {
+  opacity: 1;
+}
+
+.arts-frame-toggle:hover img {
+  transform: scale(1.03);
+}
+
+/* Ganjifa Carousel Frame */
+.arts-slider {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  background: #ffffff;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.arts-slider img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.arts-slider img.is-active {
+  opacity: 1;
+}
+
+.arts-slider-dots {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 3;
+  background: rgba(24, 22, 21, 0.45);
+  backdrop-filter: blur(6px);
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+
+.arts-slider-dots button {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.arts-slider-dots button.is-active {
+  background: var(--gold);
+  transform: scale(1.2);
+}
+
+/* Ganjifa Spec Pills */
+.arts-pills-cards {
+  width: 100%;
+  padding-top: 8px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.arts-pill-card {
+  background: #ffffff;
+  border: 1px solid #ddd6c9;
+  border-radius: 8px;
+  padding: 12px 13px;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.arts-pill-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  border: 1px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.arts-pill-icon img {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.arts-pill-label {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #1a1817;
+}
+
+.arts-pill-val {
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 10px;
+  line-height: 1.35;
+  color: #857b74;
+}
+
+/* Lacquerware Collage + Specs + Watermark */
+.arts-split--lacquer {
+  max-width: 1240px;
+  grid-template-columns: 600px 1fr;
+  position: relative;
+  z-index: 2;
+}
+
+.arts-collage {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  padding: 0 13px;
+}
+
+.arts-collage-top {
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+}
+
+.arts-collage-top img,
+.arts-collage-sub img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.arts-collage-top:hover img,
+.arts-collage-sub:hover img {
+  transform: scale(1.04);
+}
+
+.arts-collage-bottom {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 26px;
+}
+
+.arts-collage-sub {
+  height: 180px;
+  overflow: hidden;
+}
+
+.arts-spec-flat-row {
+  width: 100%;
+  padding-top: 8px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.arts-spec-flat {
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.arts-spec-flat .arts-pill-val {
+  font-size: 13px;
+}
+
+.arts-mandala-watermark {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 320px;
+  height: 320px;
+  opacity: 0.1;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.arts-mandala-watermark img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ========== ARTISANS ROW ========== */
+.arts-artisans-band {
+  padding: var(--section-y) 48px;
+  background: var(--cream);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 56px;
+}
+
+.arts-artisans-head {
+  max-width: 768px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.arts-artisans-head p {
+  margin: 0;
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 25.6px;
+  color: #68615b;
+}
+
+.arts-artisans-grid {
+  width: 100%;
+  max-width: 1342px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.artisan-photo-card {
+  position: relative;
+  height: 288px;
+  overflow: hidden;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.artisan-photo-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.artisan-photo-card img.is-active {
+  opacity: 1;
+}
+
+.artisan-photo-card:hover img.is-active {
+  transform: scale(1.04);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 1200px) {
+  .arts-split,
+  .arts-split--reverse,
+  .arts-split--lacquer {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .arts-pills-cards,
+  .arts-spec-flat-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .arts-hero {
+    padding: 96px 24px 80px;
+  }
+
+  .arts-band,
+  .arts-artisans-band {
+    padding: var(--section-y) 24px;
+  }
+
+  .arts-pillars-row,
+  .arts-pills-cards,
+  .arts-spec-flat-row,
+  .arts-artisans-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .arts-frame-toggle,
+  .arts-slider {
+    height: 360px;
+  }
+
+  .arts-collage {
+    padding: 0;
+  }
+}

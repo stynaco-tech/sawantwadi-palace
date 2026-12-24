@@ -1,0 +1,239 @@
+/* ============================================================
+   Sawantwadi Palace — loading screen
+   The overlay is injected by palace-loader.js before the page
+   paints, so nothing of the site shows through underneath it.
+   Everything here is scoped to #palace-loader and is removed
+   from the document the moment the loader is dismissed.
+   ============================================================ */
+
+/* Scroll is locked while the loader is up. Chrome will not reserve a
+   scrollbar gutter while overflow is hidden, so the bar is gone during the
+   lock and returns when it is released, reflowing the page by its width.
+   palace-loader.js therefore releases the lock while the overlay is still
+   fully opaque, and that reflow is never visible. */
+html.pl-loading,
+html.pl-loading body {
+  overflow: hidden;
+}
+
+#palace-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: grid;
+  place-items: center;
+  background: #faf7f2;
+  /* the camera push carries the drawing far past the edges of the screen;
+     clipping it here is what keeps that off the document's scroll width */
+  overflow: hidden;
+  /* the overlay itself fades out once the site is ready */
+  opacity: 1;
+  transition: none;
+}
+
+/* The drawing is wide and shallow — 1672 x 666 — so it is sized off the
+   width and its height simply follows. It spans most of the page without
+   ever filling it vertically, and stays centred on both axes. */
+/* The drawing is wide and shallow — 1672 x 666 — so it is sized off the
+   width and its height simply follows. It spans most of the page without
+   filling it vertically; the viewport-height term only takes over on a
+   short window, so the palace can never run off the top or bottom. */
+#palace-loader .pl-stage {
+  position: relative;
+  width: min(86vw, calc(58vh * 2.5105));
+  height: auto;
+  aspect-ratio: 1672 / 666;
+  margin-top: clamp(42px, 8.5vh, 92px);
+}
+
+#palace-loader .pl-wire-svg {
+  position: relative;
+  z-index: 2;
+}
+
+#palace-loader svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* One weight for every line in the building. The value is in viewBox units,
+   so it is stepped per breakpoint to hold the same apparent thickness —
+   about 1.3px of screen — however small the drawing is scaled. */
+#palace-loader .pl-build {
+  fill: none;
+  stroke: hsl(4, 64%, 33%);
+  stroke-width: 2.15;
+  /* butt, not round: a path held at full dash offset still paints its cap,
+     which would scatter dots across the courtyard before those lines are
+     due. At this weight the cap shape is invisible either way. */
+  /* butt, not round: an element held at full dash offset still paints its
+     cap, which would scatter dots across the courtyard before those lines
+     are due. At this weight the cap shape is invisible either way. */
+  stroke-linecap: butt;
+  stroke-linejoin: round;
+}
+
+/* Stacked painted SVG revealed cleanly left-to-right over the wireframe */
+#palace-loader .pl-fill-svg {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  clip-path: inset(0 100% 0 0);
+  -webkit-clip-path: inset(0 100% 0 0);
+  will-change: clip-path;
+}
+
+#palace-loader .pl-fill-svg .pl-solid {
+  fill: hsl(4, 64%, 33%);
+  stroke: none;
+}
+
+#palace-loader .pl-fill-svg .pl-cream {
+  fill: #faf7f2;
+  stroke: none;
+}
+
+#palace-loader .pl-fill-svg .pl-trim {
+  fill: none;
+  stroke: #faf7f2;
+  stroke-linecap: butt;
+  stroke-linejoin: round;
+}
+
+#palace-loader .pl-fill-svg .pl-edge {
+  fill: none;
+  stroke: hsl(4, 64%, 33%);
+  stroke-linecap: butt;
+  stroke-linejoin: round;
+}
+
+#palace-loader .pl-fill-svg .pl-lattice-fill {
+  fill: none;
+  stroke: #faf7f2;
+  stroke-width: 2.55;
+  stroke-linecap: butt;
+  stroke-linejoin: round;
+}
+
+#palace-loader .pl-sweep-glint {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 4;
+  width: 4.5%;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(250, 247, 242, 0) 0%,
+    rgba(250, 247, 242, 0.44) 80%,
+    rgba(250, 247, 242, 0) 100%
+  );
+  will-change: left, opacity;
+}
+
+/* Layered behind the palace SVG/raster so it rises cleanly from behind
+   the central tower and rests centered above the finial after color fill */
+#palace-loader .pl-brand {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + clamp(12px, 2.2vh, 26px));
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2vw, 28px);
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+#palace-loader .pl-brand-text {
+  font-family: "Cinzel", Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  font-size: clamp(24px, min(4.3vw, 6.8vh), 68px);
+  line-height: 1.08;
+  letter-spacing: 0.14em;
+  text-indent: 0.14em;
+  text-transform: uppercase;
+  color: hsl(4, 64%, 33%);
+  white-space: nowrap;
+}
+
+#palace-loader .pl-brand-rule {
+  display: block;
+  flex: none;
+  width: clamp(24px, 4.5vw, 72px);
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, #c5a059);
+  transform-origin: right center;
+  transform: scaleX(0);
+}
+
+#palace-loader .pl-brand-rule--right {
+  background: linear-gradient(90deg, #c5a059, transparent);
+  transform-origin: left center;
+}
+
+/* Ensure pre-rendered bitmap sits above the emerging brand layer too */
+#palace-loader .pl-raster {
+  z-index: 5;
+}
+
+/* The drawing as a texture, hidden until the camera starts and then taking
+   the SVG's place, so the push scales a finished bitmap rather than four
+   hundred stroked paths. Transparent outside the ink, so the overlay's own
+   field fills everything around it at any scale. */
+#palace-loader .pl-raster {
+  position: absolute;
+  inset: 0;
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+
+/* The stage is the camera: the only thing the move transforms, and the only
+   thing promoted to its own layer — added a beat before the move starts so
+   the layer exists before the first animated frame, and gone with the
+   overlay the moment the move ends. */
+#palace-loader .pl-stage.pl-camera {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* tablet */
+@media (max-width: 1024px) {
+  #palace-loader .pl-stage {
+    width: min(92vw, calc(58vh * 2.5105));
+  }
+  #palace-loader .pl-build {
+    stroke-width: 3.6;
+  }
+}
+
+/* phone */
+@media (max-width: 640px) {
+  #palace-loader .pl-stage {
+    width: min(92vw, calc(56vh * 2.5105));
+    margin-top: clamp(28px, 6vh, 52px);
+  }
+  #palace-loader .pl-build {
+    stroke-width: 6.6;
+  }
+  #palace-loader .pl-brand {
+    bottom: calc(100% + 14px);
+    gap: 8px;
+  }
+  #palace-loader .pl-brand-text {
+    font-size: clamp(20px, 5.2vw, 28px);
+    letter-spacing: 0.1em;
+    text-indent: 0.1em;
+  }
+  #palace-loader .pl-brand-rule {
+    width: 14px;
+  }
+}
