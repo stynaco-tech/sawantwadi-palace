@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manage Your Booking — Sawantwadi Palace</title>
+<meta name="description" content="Retrieve, view, reschedule, or manage your Sawantwadi Palace stay, dining, or royal celebration reservation.">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Marcellus&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="palace-loader.css">
+<script src="palace-loader.js"></script>
+</head>
+<body>
+<div class="page">
+
+  <header data-nav-state="pending" class="header">
+    <a class="logo" href="index.html"><img src="assets/img/logo.png" alt="Sawantwadi Palace Boutique Art Hotel"></a>
+    <div class="right">
+      <nav id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="stay.html">Stay</a>
+        <a href="dining.html">Culinary</a>
+        <a href="arts.html">Art &amp; Heritage</a>
+        <a href="weddings.html">Weddings &amp; Events</a>
+        <a href="about.html">About us</a>
+      </nav>
+      <a class="manage" href="manage-booking.html" aria-current="page" style="background:rgba(139,38,30,0.06);"><img src="assets/icons/calendar.svg" alt="">Manage Booking</a>
+      <a class="btn btn-primary book" href="book.html">BOOK NOW</a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main class="book-main booking-flow">
+
+    <!-- VIEW 1: GUEST RESERVATION PORTAL LOOKUP (manage booking 1) -->
+    <section class="portal-hero-bg" id="mb-view-lookup">
+      <div class="portal-lookup-card">
+        <div class="portal-emblem-row">
+          <img src="assets/book/4f64a327ccf19930.svg" alt="" width="32" height="16">
+          <img src="assets/book/ffde575b2a4c8712.svg" alt="" width="44" height="36">
+          <img src="assets/book/aa0423c3e457d92e.svg" alt="" width="32" height="16" style="transform:rotate(180deg);">
+        </div>
+
+        <div class="portal-head-copy">
+          <div class="portal-eyebrow">GUEST RESERVATION PORTAL</div>
+          <h1 class="portal-title">MANAGE YOUR ROYAL JOURNEY</h1>
+          <p class="portal-subtitle">Retrieve your reservation to view digital passes, modify stay dates, or curate palace experiences.</p>
+        </div>
+
+        <div class="portal-tabs" id="mb-lookup-tabs">
+          <button type="button" class="portal-tab is-active" data-type="stay">
+            <img src="assets/book/bb17dfdaab0c78c2.svg" alt=""> Hotel Stay / Suite
+          </button>
+          <button type="button" class="portal-tab" data-type="dining">
+            <img src="assets/book/48192d1705b23b7f.svg" alt=""> Dining Table
+          </button>
+          <button type="button" class="portal-tab" data-type="event">
+            <img src="assets/book/cc080721eb47937a.svg" alt=""> Royal Event
+          </button>
+        </div>
+
+        <div class="portal-form-stack">
+          <div>
+            <label class="portal-field-label" for="mb-in-ref">BOOKING REFERENCE NUMBER <span>*</span></label>
+            <div class="portal-input-wrap">
+              <img class="portal-input-icon" src="assets/book/bfbb8d3c8cc465cc.svg" alt="">
+              <input class="portal-input-clean" id="mb-in-ref" type="text" placeholder="e.g. #SWP-STE-8492">
+            </div>
+            <p class="portal-field-hint">Found on your confirmation email and WhatsApp message.</p>
+          </div>
+
+          <div>
+            <label class="portal-field-label" for="mb-in-contact">REGISTERED PHONE OR EMAIL <span>*</span></label>
+            <div class="portal-input-wrap">
+              <div class="portal-country-prefix">
+                <span class="flag-in" aria-hidden="true"><i></i><i></i><i></i></span>
+                <select class="portal-code-select" aria-label="Country Code">
+                  <option value="+91" selected>+91</option>
+                  <option value="+1">+1</option>
+                  <option value="+44">+44</option>
+                  <option value="+971">+971</option>
+                </select>
+              </div>
+              <input class="portal-input-phone" id="mb-in-contact" type="text" placeholder="98765 43210 or chawan@example.com">
+            </div>
+          </div>
+
+          <button type="button" class="portal-submit-btn" id="mb-btn-retrieve">
+            <span>Retrieve My Booking</span>
+            <img src="assets/book/840385c4bab67fd0.svg" alt="" width="16" height="16">
+          </button>
+        </div>
+
+        <div class="portal-or-row"><span>OR</span></div>
+
+        <a class="portal-wa-card" href="https://wa.me/918074605722?text=Namaskar%20Sawantwadi%20Palace%2C%20I%20need%20help%20locating%20my%20booking%20reference" target="_blank" rel="noopener">
+          <span class="portal-wa-ico">
+            <img src="assets/book/ffd89d7604a67ea6.svg" alt="" width="20" height="20">
+          </span>
+          <span>
+            <span style="display:block;font-size:12px;color:#57534e;line-height:16px;">Can't locate your reference ID?</span>
+            <span style="display:inline-flex;align-items:center;gap:4px;font-size:12px;color:#8b1e1e;font-weight:600;line-height:16px;">
+              <span>Chat with Palace Concierge on WhatsApp</span>
+              <img src="assets/book/7abcd6c906e0c786.svg" alt="" width="12" height="12">
+            </span>
+          </span>
+        </a>
+
+        <div class="portal-trust-row">
+          <img src="assets/book/a04d667aaf2b1bde.svg" alt="" width="12" height="12">
+          <span>256-Bit SSL Encrypted</span>
+          <span>•</span>
+          <span>Official Royal Family Portal</span>
+          <span>•</span>
+          <button type="button" class="portal-demo-link" id="mb-btn-all-bookings">View All Bookings</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: MY BOOKINGS DASHBOARD (manage booking 2) -->
+    <section class="booking-wrap is-hidden" id="mb-view-dashboard">
+      <div class="bookings-banner">
+        <div class="bookings-banner-copy">
+          <h1>MY BOOKINGS</h1>
+          <p class="booking-sub" style="font-size:14px;">View and manage all your reservations at The Sawantwadi Palace.</p>
+        </div>
+        <div class="bookings-banner-img">
+          <img src="assets/book/fdd75449fc374db5.png" alt="Sawantwadi Palace Lake & Architecture">
+        </div>
+      </div>
+
+      <div class="filter-bar-row">
+        <div class="filter-pills" id="mb-filter-pills">
+          <button type="button" class="chip-btn is-selected-red" data-filter="all">All Bookings</button>
+          <button type="button" class="chip-btn" data-filter="upcoming">Upcoming</button>
+          <button type="button" class="chip-btn" data-filter="completed">Completed</button>
+          <button type="button" class="chip-btn" data-filter="cancelled">Cancelled</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <label style="font-size:12px;color:var(--muted);">Sort by:</label>
+          <select class="field-select" id="mb-sort" style="width:auto;padding:8px 14px;">
+            <option value="upcoming">Upcoming First</option>
+            <option value="newest">Newest Created</option>
+          </select>
+          <button type="button" class="btn-outline-sm" id="mb-btn-back-lookup">Portal Lookup</button>
+        </div>
+      </div>
+
+      <div id="mb-cards-container"></div>
+
+      <div class="panel-card" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px;">
+        <div>
+          <strong style="font-size:13px;color:var(--dark);display:block;margin-bottom:4px;">Can't find a booking?</strong>
+          <p style="font-size:12px;color:var(--muted);margin:0 0 8px;">Search using a different reference ID or phone number.</p>
+          <button type="button" id="mb-try-again" style="background:none;border:0;color:var(--red);font-weight:700;font-size:12px;padding:0;cursor:pointer;">Try Another Search →</button>
+        </div>
+        <div>
+          <strong style="font-size:13px;color:var(--dark);display:block;margin-bottom:4px;">Need Help?</strong>
+          <p style="font-size:12px;color:var(--muted);margin:0 0 8px;">Chat with our Palace Concierge on WhatsApp.</p>
+          <a href="https://wa.me/918074605722" target="_blank" rel="noopener" style="color:#047857;font-weight:700;font-size:12px;">Chat Now →</a>
+        </div>
+        <div>
+          <strong style="font-size:13px;color:var(--dark);display:block;margin-bottom:4px;">Call Us</strong>
+          <p style="font-size:12px;color:var(--red);font-weight:700;margin:0 0 4px;">+91 98765 43210</p>
+          <span style="font-size:11px;color:var(--muted);">Available 9 AM – 9 PM (IST)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: SINGLE BOOKING DETAILS (manage booking 3) -->
+    <section class="booking-wrap is-hidden" id="mb-view-detail">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+        <button type="button" class="btn-back-link" id="mb-detail-back">← ALL MY BOOKINGS</button>
+        <div id="mb-detail-folio" style="font-size:12px;letter-spacing:0.8px;color:var(--muted);">FOLIO #SWP-STE-8492</div>
+      </div>
+
+      <div id="mb-detail-status-pill" class="pill-verified" style="display:inline-block;margin-bottom:10px;">• CONFIRMED &amp; GUARANTEED</div>
+      <h1 class="booking-title" id="mb-detail-headline">YOUR ROYAL STAY BEGINS IN 4 DAYS</h1>
+      <p class="booking-sub" id="mb-detail-subline" style="margin-bottom:14px;">Check-in: Fri, 21 Nov 2026 at 02:00 PM • The Sawantwadi Palace</p>
+
+      <div id="mb-detail-chips" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;"></div>
+
+      <div class="detail-2col">
+        <div>
+          <div class="panel-card" style="padding:24px;">
+            <div style="position:relative;height:280px;border-radius:8px;overflow:hidden;margin-bottom:18px;">
+              <img id="mb-detail-img" src="assets/book/c062e361fbba28d5.png" alt="" style="width:100%;height:100%;object-fit:cover;">
+              <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(24,22,21,.75),transparent 55%);display:flex;align-items:flex-end;justify-content:space-between;padding:18px;color:#fff;">
+                <span id="mb-detail-wing" style="font-size:11px;letter-spacing:1px;">SECOND FLOOR • DARBAR QUADRANGLE</span>
+                <span class="pill-tag-red" style="background:rgba(139,38,30,.92);color:#fff;border-color:transparent;">Contactless Keycode Assigned</span>
+              </div>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+              <div>
+                <h2 id="mb-detail-room-title" style="margin:0 0 4px;font-family:var(--serif);font-size:24px;color:var(--dark);">VARAHA GRAND HERITAGE SUITE</h2>
+                <p id="mb-detail-room-desc" style="margin:0;font-size:13px;color:var(--muted);">Original 1738 stone-quarried royal chamber restored with lacquered Ganjifa artwork.</p>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <span id="mb-detail-area" class="suite-chip">750 sq.ft.</span>
+                <span id="mb-detail-view" class="suite-chip">Moti Talav View</span>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;background:var(--cream-2);border-radius:6px;padding:16px;text-align:center;margin-bottom:18px;">
+              <div>
+                <small style="font-size:10px;color:var(--muted);display:block;">CHECK-IN</small>
+                <strong id="mb-detail-ci" style="font-family:var(--serif);font-size:14px;">FRI, 21 NOV 2026</strong><br>
+                <small style="font-size:11px;color:var(--muted);">From 02:00 PM IST</small>
+              </div>
+              <div style="border-left:1px solid #e2dbd0;border-right:1px solid #e2dbd0;">
+                <strong id="mb-detail-dur" style="font-family:var(--serif);font-size:14px;color:var(--red);">3 NIGHTS STAY</strong><br>
+                <small id="mb-detail-occ" style="font-size:11px;color:var(--muted);">2 Adults • 0 Children</small>
+              </div>
+              <div>
+                <small style="font-size:10px;color:var(--muted);display:block;">CHECK-OUT</small>
+                <strong id="mb-detail-co" style="font-family:var(--serif);font-size:14px;">MON, 24 NOV 2026</strong><br>
+                <small style="font-size:11px;color:var(--muted);">By 11:00 AM IST</small>
+              </div>
+            </div>
+
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.8px;color:var(--muted);margin-bottom:8px;">INCLUDED PALACE PRIVILEGES:</div>
+            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;font-size:12px;color:var(--dark);">
+              <div>♦ Royal breakfast daily at Central Courtyard</div>
+              <div>♦ 1 Complimentary Ganjifa Art Workshop session</div>
+              <div>♦ 24/7 Dedicated Butler &amp; Royal turn-down ritual</div>
+            </div>
+          </div>
+
+          <!-- Billing Summary -->
+          <div class="panel-card">
+            <div class="panel-sec-title">
+              <span>PAYMENT &amp; BILLING SUMMARY</span>
+              <span id="mb-bill-folio" class="suite-chip">Folio Ref: #INV-8492</span>
+            </div>
+            <div class="ledger-line"><span>Base Accommodation / Experience Value</span><strong id="mb-bill-base">₹66,000</strong></div>
+            <div class="ledger-line"><span>Luxury Hospitality GST &amp; Heritage Cess (18%)</span><strong id="mb-bill-tax">₹11,880</strong></div>
+            <div class="ledger-total">
+              <strong>TOTAL RESERVATION VALUE</strong>
+              <span class="amt" id="mb-bill-total" style="font-size:20px;">₹77,880</span>
+            </div>
+            <div style="background:#ecfdf5;border-radius:4px;padding:10px 14px;margin:12px 0;display:flex;justify-content:space-between;font-size:12px;color:#065f46;">
+              <span id="mb-bill-paymethod">Advance Deposit Received</span>
+              <strong id="mb-bill-paid">₹38,940</strong>
+            </div>
+            <div style="background:var(--cream);border-radius:4px;padding:10px 14px;display:flex;justify-content:space-between;font-size:12px;margin-bottom:16px;">
+              <span>Balance Due at Check-In<br><small style="color:var(--muted);">Payable at reception via Card, UPI, or Cash</small></span>
+              <strong id="mb-bill-due" style="font-size:15px;">₹38,940</strong>
+            </div>
+            <button type="button" class="book-cta-outline" id="mb-btn-invoice">↓ DOWNLOAD OFFICIAL GST TAX INVOICE (PDF)</button>
+          </div>
+
+          <!-- Guest Preferences -->
+          <div class="panel-card">
+            <div class="panel-sec-title">
+              <span>GUEST PREFERENCES &amp; SPECIAL REQUESTS</span>
+              <span class="pill-verified">All Confirmed</span>
+            </div>
+            <div class="form-grid-3" id="mb-pref-grid"></div>
+            <div style="margin-top:14px;text-align:right;">
+              <button type="button" id="mb-btn-edit-prefs" style="background:none;border:0;color:var(--red);font-weight:700;font-size:11px;cursor:pointer;text-transform:uppercase;">✎ REQUEST ADDITIONAL AMENITIES / EDIT REQUESTS</button>
+            </div>
+            <div id="mb-pref-editor" class="is-hidden" style="margin-top:14px;border-top:1px solid #eee;padding-top:14px;">
+              <textarea class="field-textarea" id="mb-pref-input" placeholder="Add arrival time, dietary notes, or celebration arrangement requests..."></textarea>
+              <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:10px;">
+                <button type="button" class="btn-outline-sm" id="mb-pref-cancel">Cancel</button>
+                <button type="button" class="btn-red-sm" id="mb-pref-save">Save Preferences</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Sidebar: Gate Pass, Self Service, Butler -->
+        <aside>
+          <div class="panel-card" style="text-align:center;">
+            <div style="font-size:10px;letter-spacing:1px;color:var(--gold);font-weight:700;">★ FAST-TRACK ENTRY</div>
+            <h3 style="margin:6px 0 4px;font-family:var(--serif);font-size:17px;">DIGITAL ROYAL GATE PASS</h3>
+            <p style="font-size:12px;color:var(--muted);margin:0 0 14px;">Present upon arrival at the Palace Gateway</p>
+            <div style="background:var(--cream-2);border-radius:8px;padding:16px;display:inline-block;margin-bottom:12px;">
+              <img src="assets/book/e6ff04195cfda548.svg" alt="QR Code" width="136" height="136">
+            </div>
+            <div><strong id="mb-pass-guest" style="font-family:var(--serif);font-size:14px;">CHAWAN GURUNATH</strong></div>
+            <div id="mb-pass-folio" style="font-size:11px;color:var(--muted);margin:2px 0 14px;">FOLIO #SWP-STE-8492</div>
+            <button type="button" class="book-cta-solid" style="background:var(--dark);border-color:var(--dark);" id="mb-btn-open-pass">VIEW VIP DIGITAL GATE PASS</button>
+          </div>
+
+          <div class="panel-card" style="margin-top:18px;">
+            <div class="panel-sec-title" style="font-size:14px;margin-bottom:4px;">SELF-SERVICE ACTION CENTER</div>
+            <p style="font-size:12px;color:var(--muted);margin:0 0 14px;">Instant reservation adjustments with zero front-desk wait.</p>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <button type="button" class="btn-outline-sm" id="mb-btn-modify" style="padding:13px;">📅 MODIFY / RESCHEDULE DATES</button>
+              <a class="btn-red-sm" href="dining-booking.html" style="padding:13px;">✦ ADD ROYAL PALACE EXPERIENCES</a>
+              <button type="button" class="btn-outline-sm" id="mb-btn-itinerary" style="padding:13px;background:var(--cream-2);">↓ DOWNLOAD FULL ITINERARY (PDF)</button>
+            </div>
+            <div style="background:var(--cream-2);border-radius:6px;padding:10px 12px;font-size:11px;color:var(--muted);margin:14px 0 10px;">
+              ⓘ Need to cancel? 100% full refund eligible up to 48 hrs prior to check-in.
+            </div>
+            <button type="button" class="btn-outline-sm" id="mb-btn-cancel" style="width:100%;color:var(--red);background:#fef2f2;border-color:#fecaca;padding:12px;">⊗ CANCEL RESERVATION</button>
+          </div>
+
+          <div class="panel-card" style="margin-top:18px;">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+              <img src="assets/book/774da7a084d2638e.png" alt="Chief Butler" width="44" height="44" style="border-radius:999px;object-fit:cover;">
+              <div>
+                <strong style="font-size:13px;color:var(--dark);display:block;">Shivam Desai</strong>
+                <span style="font-size:11px;color:var(--muted);">Chief Royal Butler on Duty • <span style="color:#059669;">Active Now</span></span>
+              </div>
+            </div>
+            <p style="font-family:var(--quote);font-style:italic;font-size:14px;color:var(--muted);background:var(--cream-2);padding:12px;border-radius:6px;margin:0 0 12px;">
+              "Namaskar. Have questions regarding your private airport sedan transfer from Goa MOPA Airport, or wish to arrange an early arrival? Write to me directly."
+            </p>
+            <a class="book-cta-solid" style="background:#064e3b;border-color:#064e3b;font-size:11px;" href="https://wa.me/918074605722" target="_blank" rel="noopener">💬 CHAT WITH PALACE BUTLER ON WHATSAPP</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 4: MODIFY DATES CALENDAR (manage booking MODIFY 1) -->
+    <section class="booking-wrap is-hidden" id="mb-view-modify">
+      <div class="drawer-sheet" style="max-width:820px;">
+        <div class="drawer-top-bar">
+          <div>
+            <div style="font-size:10px;font-weight:700;letter-spacing:1px;color:var(--red);">📅 SCHEDULE AMENDMENT</div>
+            <h2 style="margin:4px 0 2px;font-family:var(--serif);font-size:26px;">MODIFY RESERVATION DATES</h2>
+            <div id="mod-ref-sub" style="font-size:12px;color:var(--muted);">Varaha Grand Heritage Suite • Ref: #SWP-STE-8492</div>
+          </div>
+          <button type="button" class="close-x-btn" id="mod-close-btn">×</button>
+        </div>
+
+        <div class="form-grid-2" style="margin:18px 0;">
+          <div class="guest-box" style="margin:0;">
+            <small style="font-size:10px;color:var(--muted);display:block;">CURRENT ITINERARY</small>
+            <strong id="mod-curr-dates" style="font-size:14px;">21 Nov – 24 Nov 2026</strong><br>
+            <small id="mod-curr-nights" style="color:var(--muted);">3 Nights • Verified</small>
+          </div>
+          <div class="guest-box" style="margin:0;border-color:var(--red);background:#fffaf9;">
+            <small style="font-size:10px;color:var(--red);font-weight:700;display:block;">REQUESTED NEW DATES</small>
+            <strong id="mod-new-dates" style="font-size:14px;color:var(--red);">28 Nov – 01 Dec 2026</strong><br>
+            <small id="mod-new-nights" style="color:var(--muted);">3 Nights • Rate Matched</small>
+          </div>
+        </div>
+
+        <div class="panel-card" style="padding:20px;">
+          <div class="panel-sec-title">
+            <span>SELECT RESCHEDULE WINDOW (CLICK START &amp; END DAY)</span>
+          </div>
+          <div class="calendar-2month" id="mod-calendars"></div>
+          <div style="display:flex;gap:18px;flex-wrap:wrap;justify-content:center;font-size:11px;color:var(--muted);margin-top:16px;padding-top:12px;border-top:1px solid #f0ebe2;">
+            <span><i style="display:inline-block;width:10px;height:10px;background:var(--red);border-radius:2px;margin-right:5px;"></i>Selected Range</span>
+            <span>• No Surcharge on Matched Dates</span>
+          </div>
+        </div>
+
+        <div class="stepper-bar-row" style="margin-top:16px;">
+          <div>
+            <small style="font-size:10px;letter-spacing:.7px;color:var(--muted);display:block;">OCCUPANCY ADJUSTMENT</small>
+            <strong style="font-family:var(--serif);font-size:15px;">RESCHEDULED SUITE GUESTS</strong>
+          </div>
+          <div style="display:flex;gap:24px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span style="font-size:12px;">Adults</span>
+              <button type="button" class="round-btn" id="mod-ad-minus">−</button>
+              <strong id="mod-ad-num">2</strong>
+              <button type="button" class="round-btn" id="mod-ad-plus">+</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span style="font-size:12px;">Kids</span>
+              <button type="button" class="round-btn" id="mod-kd-minus">−</button>
+              <strong id="mod-kd-num">0</strong>
+              <button type="button" class="round-btn" id="mod-kd-plus">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card" style="margin-top:16px;padding:20px;">
+          <div class="panel-sec-title"><span>PRICE ASSESSMENT</span><span class="pill-verified">Tier Protection Honored</span></div>
+          <div class="ledger-line"><span>Original Reservation Value</span><strong id="mod-price-orig">₹77,880</strong></div>
+          <div class="ledger-line"><span>Updated Reservation Value</span><strong id="mod-price-new">₹77,880</strong></div>
+          <div class="ledger-line"><span>Reschedule Processing Fee</span><strong style="color:#047857;">₹0 (FREE)</strong></div>
+          <div class="ledger-total">
+            <div><strong>NET DIFFERENCE PAYABLE</strong><br><small id="mod-diff-note" style="color:#047857;">Matched tier rate applies</small></div>
+            <span class="amt" id="mod-diff-amt" style="color:#047857;">₹0.00</span>
+          </div>
+        </div>
+
+        <div class="flow-nav-actions">
+          <button type="button" class="btn-outline-sm" id="mod-keep-btn" style="padding:14px 20px;">KEEP ORIGINAL DATES</button>
+          <button type="button" class="book-cta-solid" style="width:auto;padding:14px 28px;" id="mod-confirm-btn">CONFIRM NEW DATES &amp; UPDATE →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4B: MODIFY CONFIRMED (manage booking MODIFY 2) -->
+    <section class="booking-wrap is-hidden" id="mb-view-modify-done">
+      <div class="confirm-card">
+        <div class="pill-verified" style="display:inline-block;margin-bottom:10px;">SOVEREIGN AMENDMENT RECORD</div>
+        <h1>YOUR STAY DATES HAVE BEEN UPDATED.</h1>
+        <p id="mod2-ref" style="font-size:13px;font-weight:700;color:var(--muted);">REFERENCE ID: #SWP-STE-8492</p>
+        <div id="mod2-badge" class="step-badge-cream" style="margin:8px 0 22px;">• NEW DATES CONFIRMED</div>
+
+        <div class="panel-card" style="text-align:left;background:var(--cream);">
+          <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--red);margin-bottom:12px;">
+            <span>DIGITAL ROYAL GATE PASS UPDATED</span>
+            <span id="mod2-pass-id">PASS ID #VP-9024</span>
+          </div>
+          <div class="form-grid-2">
+            <div class="guest-box" style="margin:0;background:var(--white);"><small style="font-size:10px;color:var(--muted);display:block;">NEW CHECK-IN</small><strong id="mod2-ci"></strong></div>
+            <div class="guest-box" style="margin:0;background:var(--white);"><small style="font-size:10px;color:var(--muted);display:block;">NEW CHECK-OUT</small><strong id="mod2-co"></strong></div>
+          </div>
+          <div style="text-align:center;margin-top:16px;">
+            <img src="assets/book/e6ff04195cfda548.svg" alt="Updated QR" width="110" height="110" style="background:#fff;padding:8px;border-radius:6px;">
+          </div>
+        </div>
+
+        <div class="confirm-actions-stack" style="margin-top:24px;">
+          <button type="button" class="book-cta-solid" id="mod2-dl-btn">↓ DOWNLOAD UPDATED PASS (PDF)</button>
+          <button type="button" class="btn-back-link" style="justify-content:center;padding:10px;" id="mod2-back-dash">RETURN TO MANAGE BOOKING DASHBOARD →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: CANCEL RESERVATION (manage booking CANCEL 1) -->
+    <section class="booking-wrap is-hidden" id="mb-view-cancel">
+      <div class="drawer-sheet" style="max-width:760px;">
+        <div class="drawer-top-bar">
+          <div>
+            <div style="font-size:10px;font-weight:700;letter-spacing:1px;color:var(--red);">VERIFIED PRIVE RESERVATION</div>
+            <h2 style="margin:4px 0 2px;font-family:var(--serif);font-size:26px;">CANCEL RESERVATION</h2>
+            <div id="can-sub" style="font-size:12px;color:var(--muted);">Varaha Grand Heritage Suite • Ref: #SWP-STE-8492</div>
+          </div>
+          <button type="button" class="btn-back-link" id="can-keep-top">✕ KEEP BOOKING</button>
+        </div>
+
+        <div class="panel-card" style="background:#fcfaf6;border-color:var(--gold);">
+          <div style="font-size:10px;font-weight:700;letter-spacing:1px;color:var(--gold);">SPECIAL SOVEREIGN RETENTION</div>
+          <h3 style="margin:4px 0 10px;font-family:var(--serif);font-size:18px;">CONVERT TO 1-YEAR ROYAL CREDIT VOUCHER</h3>
+          <ul style="margin:0 0 16px;padding-left:18px;font-size:12px;color:var(--dark);line-height:20px;">
+            <li><strong>Valid for 1 full year:</strong> Unrestricted stays anytime until November 2027.</li>
+            <li><strong>Complimentary Upgrade:</strong> Upgraded to next tier royal pavilion upon arrival.</li>
+            <li><strong>100% Value Protected:</strong> Full paid amount retained with zero cancellation deduction.</li>
+          </ul>
+          <button type="button" class="book-cta-solid" style="background:var(--dark);border-color:var(--dark);" id="can-credit-btn">KEEP AS OPEN CREDIT (RECOMMENDED) →</button>
+        </div>
+
+        <div style="text-align:center;font-size:11px;color:var(--muted);margin:18px 0;">— OR PROCEED WITH DIRECT BANK REFUND —</div>
+
+        <div class="panel-card">
+          <div class="ledger-line"><span>Total Amount Paid</span><strong id="can-paid-amt">₹38,940</strong></div>
+          <div class="ledger-line"><span>Cancellation Fee (Before 7 Days Window)</span><strong style="color:#047857;">FREE • 100% ELIGIBLE (₹0)</strong></div>
+          <div class="ledger-total">
+            <strong>NET REFUND TO YOUR ACCOUNT</strong>
+            <span class="amt" id="can-net-amt">₹38,940</span>
+          </div>
+
+          <div style="margin-top:18px;">
+            <div class="field-lbl" style="margin-bottom:10px;">REASON FOR CANCELLATION *</div>
+            <div class="choice-grid-2" id="can-reasons">
+              <label class="choice-card is-selected" style="padding:12px;flex-direction:row;align-items:center;"><input type="radio" name="can-reason" value="Change in travel plans" checked style="accent-color:var(--red);"> Change in travel plans</label>
+              <label class="choice-card" style="padding:12px;flex-direction:row;align-items:center;"><input type="radio" name="can-reason" value="Flight / Train transit issue" style="accent-color:var(--red);"> Flight / Train transit issue</label>
+              <label class="choice-card" style="padding:12px;flex-direction:row;align-items:center;"><input type="radio" name="can-reason" value="Medical / Personal emergency" style="accent-color:var(--red);"> Medical / Personal emergency</label>
+              <label class="choice-card" style="padding:12px;flex-direction:row;align-items:center;"><input type="radio" name="can-reason" value="Alternate stay chosen" style="accent-color:var(--red);"> Alternate stay chosen</label>
+            </div>
+          </div>
+
+          <div class="flow-nav-actions">
+            <button type="button" class="book-cta-outline" style="width:auto;padding:12px 22px;" id="can-keep-btn">KEEP MY BOOKING</button>
+            <button type="button" class="book-cta-solid" style="width:auto;padding:12px 24px;" id="can-refund-btn">YES, CANCEL &amp; REFUND</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5B: CANCEL CONFIRMED (manage booking CANCEL 2) -->
+    <section class="booking-wrap is-hidden" id="mb-view-cancel-done">
+      <div class="confirm-card">
+        <div class="pill-tag-red" id="can2-pill" style="display:inline-block;margin-bottom:12px;">REFUND INITIATED</div>
+        <h1>YOUR RESERVATION HAS BEEN CANCELLED</h1>
+        <p id="can2-ref" style="font-size:12px;color:var(--muted);">REF: #CNL-SWP-902 • FOLIO #SWP-STE-8492</p>
+
+        <div class="panel-card" style="text-align:left;background:var(--cream);margin-top:20px;">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+            <div>
+              <small style="font-size:10px;color:var(--muted);display:block;">REFUND / CREDIT VALUE</small>
+              <strong id="can2-amt" style="font-family:var(--serif);font-size:26px;color:var(--red);">₹38,940</strong>
+            </div>
+            <div style="text-align:right;">
+              <small style="font-size:10px;color:var(--muted);display:block;">TIMELINE</small>
+              <strong style="font-size:13px;">Within 3–5 Business Days</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="confirm-actions-row" style="max-width:480px;margin:24px auto;">
+          <button type="button" class="book-cta-outline" id="can2-dl-btn">↓ DOWNLOAD RECEIPT (PDF)</button>
+          <a class="book-cta-solid" href="index.html">RETURN TO HOMEPAGE</a>
+        </div>
+
+        <blockquote style="font-family:var(--quote);font-style:italic;font-size:17px;color:var(--dark);background:var(--cream);padding:20px;border-radius:6px;margin:20px 0 0;">
+          "WE REGRET THAT YOUR JOURNEY COULD NOT UNFOLD THIS TIME, AND WE LOOK FORWARD TO WELCOMING YOU TO SAWANTWADI IN THE FUTURE."
+          <footer style="font-family:var(--sans);font-style:normal;font-size:12px;color:var(--muted);margin-top:8px;">— Prince Lakham &amp; Princess Shraddha Bhonsle • The Royal Family of Sawantwadi</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- DIGITAL VIP GATE PASS OVERLAY (pass.png) -->
+    <div class="pass-overlay" id="mb-pass-modal" role="dialog" aria-modal="true" aria-label="Official VIP Digital Gate Pass">
+      <div class="pass-ticket">
+        <button type="button" class="close-x-btn" id="pass-close" style="position:absolute;right:14px;top:14px;">×</button>
+        <div style="text-align:center;">
+          <strong style="font-family:var(--serif);font-size:16px;letter-spacing:1.2px;color:var(--dark);display:block;">THE SAWANTWADI PALACE</strong>
+          <small style="font-size:10px;letter-spacing:1.5px;color:var(--red);font-weight:700;">OFFICIAL VIP DIGITAL PASS</small>
+          <div style="font-size:11px;color:var(--muted);">Boutique Art Hotel • Est. 1755</div>
+        </div>
+
+        <div class="pass-inner-card">
+          <div style="font-size:11px;color:var(--muted);">PRIMARY GUEST</div>
+          <strong id="pass-guest" style="font-family:var(--serif);font-size:20px;color:var(--dark);display:block;">Chawan Gurunath</strong>
+          <div id="pass-suite" style="font-size:13px;font-weight:700;color:var(--red);margin:6px 0 12px;">Varaha Grand Heritage Suite</div>
+          <div class="form-grid-2" style="font-size:12px;gap:10px;">
+            <div><small style="color:var(--muted);display:block;">CHECK-IN</small><strong id="pass-ci">Fri, 21 Nov 2026</strong></div>
+            <div><small style="color:var(--muted);display:block;">CHECK-OUT</small><strong id="pass-co">Mon, 24 Nov 2026</strong></div>
+            <div><small style="color:var(--muted);display:block;">CHAMBER</small><strong id="pass-room">Room 204</strong></div>
+            <div><small style="color:var(--muted);display:block;">DURATION</small><strong id="pass-dur">3 Nights</strong></div>
+          </div>
+          <div class="pill-verified" id="pass-badge" style="display:block;text-align:center;margin-top:12px;">• GUARANTEED &amp; VERIFIED RESERVATION</div>
+        </div>
+
+        <div class="pass-inner-card" style="text-align:center;">
+          <img src="assets/book/e6ff04195cfda548.svg" alt="VIP QR" width="128" height="128">
+          <div id="pass-ids" style="font-size:11px;color:var(--muted);margin-top:8px;">Pass ID: #VP-9824 • Ref: #SWP-STE-8492</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px;">Scan at Palace Outer Gateway &amp; Concierge Desk for VIP Contactless Entry</div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px;">
+          <button type="button" class="book-cta-solid" style="background:var(--dark);border-color:var(--dark);" id="pass-dl-pdf">↓ Save Offline Image / PDF</button>
+          <a class="book-cta-outline" style="background:var(--white);" id="pass-wa-share" href="https://wa.me/918074605722" target="_blank" rel="noopener">Share Pass via WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="brand">
+        <img class="logo" src="assets/img/logo-footer.png" alt="Sawantwadi Palace">
+        <p>An 18th-century sanctuary of art, royal heritage, and Konkan hospitality. Located in Sindhudurg, Maharashtra.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram"><img src="assets/icons/soc-instagram.svg" alt="" width="12.25" height="12.25"></a>
+          <a href="#" aria-label="Facebook"><img src="assets/icons/soc-facebook.svg" alt="" width="7.98" height="14"></a>
+          <a href="#" aria-label="YouTube"><img src="assets/icons/soc-youtube.svg" alt="" width="14.93" height="10.5"></a>
+          <a href="#" aria-label="Pinterest"><img src="assets/icons/soc-pinterest.svg" alt="" width="13.56" height="13.56"></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>EXPLORE</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="stay.html">Suites &amp; Stay</a></li>
+          <li><a href="dining.html">Culinary Journey</a></li>
+          <li><a href="weddings.html">Weddings &amp; Galas</a></li>
+          <li><a href="arts.html">Ganjifa Art</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>RESERVATIONS</h4>
+        <ul>
+          <li><a href="manage-booking.html">Manage Booking</a></li>
+          <li>Terms &amp; Conditions</li>
+          <li>Privacy Policy</li>
+          <li>Cancellation Policy</li>
+          <li>Heritage Etiquette</li>
+        </ul>
+      </div>
+      <div class="location">
+        <h4>LOCATION</h4>
+        <p>Sawantwadi Palace, NH17, Sindhudurg, Khasbiwada, Sawantwadi, Maharashtra 416510</p>
+        <div class="kv"><b>Email</b> &nbsp; &nbsp; : info@sawantwadipalace.com</div>
+        <div class="kv"><b>Mobile</b> : +91 9999999999</div>
+      </div>
+    </div>
+    <div class="copyright">© 2025 Sawantwadi Palace Boutique Art Hotel. All Rights Reserved.</div>
+  </footer>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="booking.js"></script>
+<script src="animations.js"></script>
+<script src="script.js"></script>
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var VIEWS = ["lookup", "dashboard", "detail", "modify", "modify-done", "cancel", "cancel-done"];
+  var state = {
+    lookupType: "stay",
+    filter: "all",
+    activeRef: params.get("ref") || "SWP-STE-8492",
+    modStart: "2026-11-28",
+    modEnd: "2026-12-01",
+    modAdults: 2,
+    modKids: 0,
+    modPickingEnd: false
+  };
+
+  function showView(name) {
+    VIEWS.forEach(function (v) {
+      var el = document.getElementById("mb-view-" + v);
+      if (el) el.classList.toggle("is-hidden", v !== name);
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function renderDashboard() {
+    var list = SWPBooking.getAll();
+    if (state.filter !== "all") {
+      list = list.filter(function (b) { return b.status === state.filter; });
+    }
+    var wrap = document.getElementById("mb-cards-container");
+    if (list.length === 0) {
+      wrap.innerHTML = '<div class="panel-card" style="text-align:center;"><h3>No bookings in this category</h3><p class="booking-sub">Explore suites, royal dining, or celebrations to create a new reservation.</p><a class="book-cta-solid" style="width:auto;margin-top:14px;" href="book.html">EXPLORE BOOK NOW</a></div>';
+      return;
+    }
+    wrap.innerHTML = list.map(function (b) {
+      var isCompleted = b.status === "completed";
+      var isCancelled = b.status === "cancelled";
+      return (
+        '<article class="booking-list-card">' +
+          '<img class="thumb" src="' + b.img + '" alt="' + b.title + '">' +
+          '<div>' +
+            '<h2 style="margin:0 0 6px;font-family:var(--serif);font-size:20px;color:var(--dark);">' + b.title.toUpperCase() + '</h2>' +
+            '<div style="font-size:12px;color:var(--muted);margin-bottom:8px;">' + b.specs + '</div>' +
+            '<p style="margin:0 0 12px;font-size:13px;line-height:19px;color:var(--muted);">' + b.subtitle + '</p>' +
+            '<div class="form-grid-2" style="background:var(--cream);border-radius:6px;padding:10px 14px;">' +
+              '<div><small style="font-size:10px;color:var(--muted);display:block;">CHECK-IN / DATE</small><strong style="font-size:13px;">' + b.checkInLabel + '</strong></div>' +
+              '<div><small style="font-size:10px;color:var(--muted);display:block;">CHECK-OUT / TIME</small><strong style="font-size:13px;">' + b.checkOutLabel + '</strong></div>' +
+            '</div>' +
+            '<div style="display:flex;justify-content:space-between;font-size:12px;margin-top:10px;color:' + (isCancelled ? 'var(--red)' : (isCompleted ? 'var(--muted)' : '#047857')) + ';">' +
+              '<span>• ' + b.statusLabel + '</span><span style="color:var(--muted);">' + b.guestsSummary + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<div style="display:flex;flex-direction:column;gap:10px;">' +
+            '<div><small style="font-size:10px;color:var(--muted);display:block;">BOOKING REF</small><strong style="font-family:var(--serif);font-size:17px;">#' + b.ref + '</strong></div>' +
+            (isCompleted
+              ? '<a class="book-cta-outline" href="book.html">Book Again →</a>'
+              : '<button type="button" class="book-cta-solid" data-open-ref="' + b.ref + '">Manage Booking →</button>'
+            ) +
+            '<button type="button" class="book-cta-outline" data-pass-ref="' + b.ref + '">' + (isCompleted ? 'Download Invoice (PDF)' : 'View Digital Pass') + '</button>' +
+          '</div>' +
+        '</article>'
+      );
+    }).join("");
+
+    wrap.querySelectorAll("[data-open-ref]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        openDetail(btn.getAttribute("data-open-ref"));
+      });
+    });
+    wrap.querySelectorAll("[data-pass-ref]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var b = SWPBooking.getByRef(btn.getAttribute("data-pass-ref"));
+        if (b && b.status === "completed") SWPBooking.printVoucher(b);
+        else if (b) openPassModal(b);
+      });
+    });
+  }
+
+  function openDetail(ref) {
+    var b = SWPBooking.getByRef(ref) || SWPBooking.getAll()[0];
+    state.activeRef = b.ref;
+    document.getElementById("mb-detail-folio").textContent = "BOOKING CREATED: " + (b.createdAt || "TODAY") + " • FOLIO #" + b.ref;
+    document.getElementById("mb-detail-status-pill").textContent = "• " + b.statusLabel.toUpperCase();
+    document.getElementById("mb-detail-headline").textContent =
+      b.status === "cancelled" ? "RESERVATION CANCELLED" : (b.type === "dining" ? "YOUR ROYAL TABLE AWAITS" : "YOUR ROYAL JOURNEY IS CONFIRMED");
+    document.getElementById("mb-detail-subline").textContent =
+      b.checkInLabel + " • The Sawantwadi Palace, Moti Talav Lake Sanctuary, Sindhudurg";
+    document.getElementById("mb-detail-chips").innerHTML =
+      '<span class="suite-chip">' + b.guestsSummary + '</span>' +
+      '<span class="suite-chip">' + (b.roomNo || "Royal Chamber") + '</span>' +
+      '<span class="suite-chip">' + (b.view || "Palace Heritage") + '</span>';
+
+    document.getElementById("mb-detail-img").src = b.heroImg || b.img;
+    document.getElementById("mb-detail-wing").textContent = b.wing || "THE SAWANTWADI PALACE";
+    document.getElementById("mb-detail-room-title").textContent = (b.detailTitle || b.title).toUpperCase();
+    document.getElementById("mb-detail-room-desc").textContent = b.subtitle;
+    document.getElementById("mb-detail-area").textContent = b.area || "Palace";
+    document.getElementById("mb-detail-view").textContent = b.view || "Heritage";
+    document.getElementById("mb-detail-ci").textContent = b.checkInLabel;
+    document.getElementById("mb-detail-co").textContent = b.checkOutLabel;
+    document.getElementById("mb-detail-dur").textContent = (b.nights || 1) + (b.type === "dining" ? " SEATING" : " NIGHTS");
+    document.getElementById("mb-detail-occ").textContent = b.guestsSummary;
+
+    document.getElementById("mb-bill-base").textContent = b.totalAmount > 0 ? SWPBooking.formatINR(b.baseAmount) : "₹0";
+    document.getElementById("mb-bill-tax").textContent = b.totalAmount > 0 ? SWPBooking.formatINR(b.taxAmount) : "₹0";
+    document.getElementById("mb-bill-total").textContent = b.totalAmount > 0 ? SWPBooking.formatINR(b.totalAmount) : "Complimentary Hold";
+    document.getElementById("mb-bill-paymethod").textContent = b.paymentMethod || "Verified Payment";
+    document.getElementById("mb-bill-paid").textContent = SWPBooking.formatINR(b.paidAmount || 0);
+    document.getElementById("mb-bill-due").textContent = SWPBooking.formatINR(b.balanceDue || 0);
+    document.getElementById("mb-bill-folio").textContent = "Folio Ref: #" + b.ref;
+
+    document.getElementById("mb-pass-guest").textContent = (b.guestName || "Chawan Gurunath").toUpperCase();
+    document.getElementById("mb-pass-folio").textContent = "FOLIO #" + b.ref;
+
+    var p = b.preferences || {};
+    document.getElementById("mb-pref-grid").innerHTML =
+      '<div class="guest-box" style="margin:0;"><strong style="font-size:12px;display:block;margin-bottom:4px;">Accommodation / Table</strong><span style="font-size:12px;color:var(--muted);">' + (p.bed || "Heritage setup") + '</span></div>' +
+      '<div class="guest-box" style="margin:0;"><strong style="font-size:12px;display:block;margin-bottom:4px;">Arrival Note</strong><span style="font-size:12px;color:var(--muted);">' + (p.arrival || "Standard palace arrival") + '</span></div>' +
+      '<div class="guest-box" style="margin:0;"><strong style="font-size:12px;display:block;margin-bottom:4px;">Occasion &amp; Notes</strong><span style="font-size:12px;color:var(--muted);">' + (p.occasion || "None specified") + '</span></div>';
+
+    showView("detail");
+  }
+
+  function openPassModal(b) {
+    document.getElementById("pass-guest").textContent = b.guestName || "Chawan Gurunath";
+    document.getElementById("pass-suite").textContent = b.detailTitle || b.title;
+    document.getElementById("pass-ci").textContent = b.checkInLabel;
+    document.getElementById("pass-co").textContent = b.checkOutLabel;
+    document.getElementById("pass-room").textContent = b.roomNo || "Chamber 204";
+    document.getElementById("pass-dur").textContent = b.guestsSummary;
+    document.getElementById("pass-ids").textContent = "Pass ID: " + (b.passId || "#VP-9824") + " • Ref: #" + b.ref;
+    document.getElementById("mb-pass-modal").classList.add("is-open");
+  }
+
+  function renderCalendars() {
+    var months = [
+      { title: "NOVEMBER 2026", year: 2026, month: 10, days: 30, firstDow: 0 },
+      { title: "DECEMBER 2026", year: 2026, month: 11, days: 31, firstDow: 2 }
+    ];
+    var wrap = document.getElementById("mod-calendars");
+    wrap.innerHTML = months.map(function (m) {
+      var cells = ['Su','Mo','Tu','We','Th','Fr','Sa'].map(function (d) { return '<div class="cal-dow">' + d + '</div>'; }).join("");
+      for (var blank = 0; blank < m.firstDow; blank++) cells += '<div></div>';
+      for (var day = 1; day <= m.days; day++) {
+        var iso = m.year + "-" + String(m.month + 1).padStart(2, "0") + "-" + String(day).padStart(2, "0");
+        var isSel = iso === state.modStart || iso === state.modEnd;
+        var inRange = iso > state.modStart && iso < state.modEnd;
+        cells += '<button type="button" class="cal-day' + (isSel ? ' is-selected' : (inRange ? ' is-in-range' : '')) + '" data-iso="' + iso + '">' + day + '</button>';
+      }
+      return '<div><strong style="font-family:var(--serif);font-size:13px;display:block;margin-bottom:8px;">' + m.title + '</strong><div class="cal-grid">' + cells + '</div></div>';
+    }).join("");
+
+    wrap.querySelectorAll("[data-iso]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var iso = btn.getAttribute("data-iso");
+        if (!state.modPickingEnd || iso <= state.modStart) {
+          state.modStart = iso;
+          state.modEnd = iso;
+          state.modPickingEnd = true;
+        } else {
+          state.modEnd = iso;
+          state.modPickingEnd = false;
+        }
+        updateModifyReadout();
+        renderCalendars();
+      });
+    });
+  }
+
+  function updateModifyReadout() {
+    var b = SWPBooking.getByRef(state.activeRef);
+    var end = state.modEnd > state.modStart ? state.modEnd : state.modStart;
+    var nights = Math.max(1, SWPBooking.diffNights(state.modStart, end));
+    document.getElementById("mod-new-dates").textContent = SWPBooking.formatShortDate(state.modStart) + " – " + SWPBooking.formatShortDate(end);
+    document.getElementById("mod-new-nights").textContent = nights + " Night" + (nights > 1 ? "s" : "") + " • Tier Rate Matched";
+    if (b && b.type === "stay") {
+      var rate = Math.round((b.baseAmount || 29000) / Math.max(1, b.nights || 2)) || 14500;
+      var newVal = Math.round(rate * nights * 1.18);
+      var diff = newVal - (b.totalAmount || newVal);
+      document.getElementById("mod-price-orig").textContent = SWPBooking.formatINR(b.totalAmount);
+      document.getElementById("mod-price-new").textContent = SWPBooking.formatINR(newVal);
+      document.getElementById("mod-diff-amt").textContent = (diff >= 0 ? SWPBooking.formatINR(diff) : "-" + SWPBooking.formatINR(Math.abs(diff)));
+    }
+  }
+
+  /* Event Bindings */
+  var TAB_PLACEHOLDERS = {
+    stay: "e.g. #SWP-STE-8492",
+    dining: "e.g. #SWP-DIN-3317",
+    event: "e.g. #SWP-WED-2026-1048"
+  };
+  document.querySelectorAll("#mb-lookup-tabs .portal-tab").forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      state.lookupType = tab.getAttribute("data-type");
+      document.querySelectorAll("#mb-lookup-tabs .portal-tab").forEach(function (t) { t.classList.toggle("is-active", t === tab); });
+      var refIn = document.getElementById("mb-in-ref");
+      if (refIn) refIn.placeholder = TAB_PLACEHOLDERS[state.lookupType] || "e.g. #SWP-STE-8492";
+    });
+  });
+
+  document.querySelectorAll("[data-sample-ref]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.getElementById("mb-in-ref").value = btn.getAttribute("data-sample-ref");
+    });
+  });
+
+  document.getElementById("mb-btn-retrieve").addEventListener("click", function () {
+    var ref = document.getElementById("mb-in-ref").value.trim();
+    var contact = document.getElementById("mb-in-contact").value.trim();
+    var found = SWPBooking.findMatching(state.lookupType, ref, contact);
+    if (found) openDetail(found.ref);
+    else { renderDashboard(); showView("dashboard"); }
+  });
+
+  document.getElementById("mb-btn-all-bookings").addEventListener("click", function () {
+    renderDashboard();
+    showView("dashboard");
+  });
+
+  document.getElementById("mb-btn-back-lookup").addEventListener("click", function () { showView("lookup"); });
+  document.getElementById("mb-try-again").addEventListener("click", function () { showView("lookup"); });
+  document.getElementById("mb-detail-back").addEventListener("click", function () { renderDashboard(); showView("dashboard"); });
+
+  document.querySelectorAll("#mb-filter-pills [data-filter]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.filter = btn.getAttribute("data-filter");
+      document.querySelectorAll("#mb-filter-pills [data-filter]").forEach(function (b) { b.classList.toggle("is-selected-red", b === btn); });
+      renderDashboard();
+    });
+  });
+
+  document.getElementById("mb-btn-open-pass").addEventListener("click", function () {
+    openPassModal(SWPBooking.getByRef(state.activeRef));
+  });
+  document.getElementById("pass-close").addEventListener("click", function () {
+    document.getElementById("mb-pass-modal").classList.remove("is-open");
+  });
+  document.getElementById("mb-pass-modal").addEventListener("click", function (e) {
+    if (e.target.id === "mb-pass-modal") e.target.classList.remove("is-open");
+  });
+  document.getElementById("pass-dl-pdf").addEventListener("click", function () {
+    SWPBooking.printVoucher(SWPBooking.getByRef(state.activeRef));
+  });
+  document.getElementById("mb-btn-invoice").addEventListener("click", function () {
+    SWPBooking.printVoucher(SWPBooking.getByRef(state.activeRef));
+  });
+  document.getElementById("mb-btn-itinerary").addEventListener("click", function () {
+    SWPBooking.printVoucher(SWPBooking.getByRef(state.activeRef));
+  });
+
+  document.getElementById("mb-btn-edit-prefs").addEventListener("click", function () {
+    var b = SWPBooking.getByRef(state.activeRef);
+    document.getElementById("mb-pref-input").value = (b && b.preferences && b.preferences.occasion) || "";
+    document.getElementById("mb-pref-editor").classList.remove("is-hidden");
+  });
+  document.getElementById("mb-pref-cancel").addEventListener("click", function () {
+    document.getElementById("mb-pref-editor").classList.add("is-hidden");
+  });
+  document.getElementById("mb-pref-save").addEventListener("click", function () {
+    var note = document.getElementById("mb-pref-input").value.trim();
+    SWPBooking.updatePreferences(state.activeRef, { occasion: note || "Confirmed by Concierge" });
+    document.getElementById("mb-pref-editor").classList.add("is-hidden");
+    openDetail(state.activeRef);
+  });
+
+  document.getElementById("mb-btn-modify").addEventListener("click", function () {
+    var b = SWPBooking.getByRef(state.activeRef);
+    state.modStart = b.checkIn || "2026-11-21";
+    state.modEnd = b.checkOut && b.checkOut > state.modStart ? b.checkOut : "2026-11-24";
+    state.modAdults = b.adults || 2;
+    state.modKids = b.children || 0;
+    document.getElementById("mod-ref-sub").textContent = (b.detailTitle || b.title) + " • Ref: #" + b.ref;
+    document.getElementById("mod-curr-dates").textContent = b.checkInLabel + " – " + b.checkOutLabel;
+    document.getElementById("mod-curr-nights").textContent = b.guestsSummary + " • Verified";
+    document.getElementById("mod-ad-num").textContent = state.modAdults;
+    document.getElementById("mod-kd-num").textContent = state.modKids;
+    renderCalendars();
+    updateModifyReadout();
+    showView("modify");
+  });
+
+  document.getElementById("mod-close-btn").addEventListener("click", function () { openDetail(state.activeRef); });
+  document.getElementById("mod-keep-btn").addEventListener("click", function () { openDetail(state.activeRef); });
+  document.getElementById("mod-ad-minus").addEventListener("click", function () { if (state.modAdults > 1) state.modAdults--; document.getElementById("mod-ad-num").textContent = state.modAdults; });
+  document.getElementById("mod-ad-plus").addEventListener("click", function () { if (state.modAdults < 6) state.modAdults++; document.getElementById("mod-ad-num").textContent = state.modAdults; });
+  document.getElementById("mod-kd-minus").addEventListener("click", function () { if (state.modKids > 0) state.modKids--; document.getElementById("mod-kd-num").textContent = state.modKids; });
+  document.getElementById("mod-kd-plus").addEventListener("click", function () { if (state.modKids < 4) state.modKids++; document.getElementById("mod-kd-num").textContent = state.modKids; });
+
+  document.getElementById("mod-confirm-btn").addEventListener("click", function () {
+    var updated = SWPBooking.updateDates(state.activeRef, state.modStart, state.modEnd, state.modAdults, state.modKids);
+    if (updated) {
+      document.getElementById("mod2-ref").textContent = "REFERENCE ID: #" + updated.ref;
+      document.getElementById("mod2-badge").textContent = "• NEW DATES CONFIRMED: " + updated.checkInLabel + " – " + updated.checkOutLabel;
+      document.getElementById("mod2-pass-id").textContent = "PASS ID " + updated.passId;
+      document.getElementById("mod2-ci").textContent = updated.checkInLabel;
+      document.getElementById("mod2-co").textContent = updated.checkOutLabel;
+      showView("modify-done");
+    }
+  });
+  document.getElementById("mod2-dl-btn").addEventListener("click", function () { SWPBooking.printVoucher(SWPBooking.getByRef(state.activeRef)); });
+  document.getElementById("mod2-back-dash").addEventListener("click", function () { renderDashboard(); showView("dashboard"); });
+
+  document.getElementById("mb-btn-cancel").addEventListener("click", function () {
+    var b = SWPBooking.getByRef(state.activeRef);
+    document.getElementById("can-sub").textContent = (b.detailTitle || b.title) + " • Ref: #" + b.ref;
+    document.getElementById("can-paid-amt").textContent = SWPBooking.formatINR(b.paidAmount || b.totalAmount || 0);
+    document.getElementById("can-net-amt").textContent = SWPBooking.formatINR(b.paidAmount || b.totalAmount || 0);
+    showView("cancel");
+  });
+  document.getElementById("can-keep-top").addEventListener("click", function () { openDetail(state.activeRef); });
+  document.getElementById("can-keep-btn").addEventListener("click", function () { openDetail(state.activeRef); });
+
+  function finishCancel(mode) {
+    var reasonEl = document.querySelector("#can-reasons input:checked");
+    var reason = reasonEl ? reasonEl.value : "Change in travel plans";
+    var updated = SWPBooking.cancel(state.activeRef, mode, reason);
+    if (updated) {
+      document.getElementById("can2-pill").textContent = mode === "credit" ? "1-YEAR ROYAL CREDIT VOUCHER ISSUED" : "REFUND INITIATED";
+      document.getElementById("can2-ref").textContent = "REF: " + updated.cancelRef + " • FOLIO #" + updated.ref;
+      document.getElementById("can2-amt").textContent = SWPBooking.formatINR(updated.paidAmount || updated.totalAmount || 0);
+      showView("cancel-done");
+    }
+  }
+  document.getElementById("can-credit-btn").addEventListener("click", function () { finishCancel("credit"); });
+  document.getElementById("can-refund-btn").addEventListener("click", function () { finishCancel("refund"); });
+  document.getElementById("can2-dl-btn").addEventListener("click", function () { SWPBooking.printVoucher(SWPBooking.getByRef(state.activeRef)); });
+
+  /* Deep link ?ref=... opens detail directly */
+  if (params.get("ref")) {
+    openDetail(params.get("ref"));
+  }
+})();
+</script>
+</body>
+</html>

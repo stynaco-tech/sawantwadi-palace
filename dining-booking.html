@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Royal Dining Reservation — Sawantwadi Palace</title>
+<meta name="description" content="Reserve your ceremonial dining table or Raj-era High Tea at Sawantwadi Palace with zero advance deposit.">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Marcellus&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="palace-loader.css">
+<script src="palace-loader.js"></script>
+</head>
+<body>
+<div class="page">
+
+  <header data-nav-state="pending" class="header">
+    <a class="logo" href="index.html"><img src="assets/img/logo.png" alt="Sawantwadi Palace Boutique Art Hotel"></a>
+    <div class="right">
+      <nav id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="stay.html">Stay</a>
+        <a href="dining.html" style="color:var(--red);">Culinary</a>
+        <a href="arts.html">Art &amp; Heritage</a>
+        <a href="weddings.html">Weddings &amp; Events</a>
+        <a href="about.html">About us</a>
+      </nav>
+      <a class="manage" href="manage-booking.html"><img src="assets/icons/calendar.svg" alt="">Manage Booking</a>
+      <a class="btn btn-primary book" href="book.html">BOOK NOW</a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main class="book-main booking-flow">
+    <div class="booking-wrap" style="padding-top:24px;">
+
+      <!-- STEP 1: DATE, GUESTS & MEAL -->
+      <section class="drawer-sheet" id="din-step-1">
+        <div class="drawer-top-bar">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span class="step-badge-red">STEP 1 OF 3</span>
+            <span style="font-size:11px;font-weight:600;letter-spacing:1.1px;color:var(--muted);text-transform:uppercase;">ESTATE RESERVATIONS</span>
+          </div>
+          <a class="close-x-btn" href="book.html" aria-label="Close">×</a>
+        </div>
+
+        <h1 class="booking-title" style="font-size:32px;">WHEN WOULD YOU LIKE TO DINE WITH US?</h1>
+        <p class="booking-sub" style="margin-bottom:24px;">Reserve your ceremonial dining service at the Sawantwadi Royal Pavilion. Kindly specify your company, timing, and celebration.</p>
+
+        <div style="display:flex;flex-direction:column;gap:22px;">
+          <div>
+            <div class="field-lbl" style="margin-bottom:8px;">1. HOW MANY ROYAL GUESTS?</div>
+            <div class="stepper-bar-row">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <img src="assets/book/707ebf5185ac071d.svg" alt="" width="20" height="14">
+                <div>
+                  <strong id="din-guests-title" style="font-family:var(--serif);font-size:16px;color:var(--dark);display:block;">2 Guests</strong>
+                  <span style="font-size:12px;color:var(--muted);">Courtyard &amp; Diwan seating prepared</span>
+                </div>
+              </div>
+              <div class="round-step-btns">
+                <button type="button" class="round-btn" id="din-guest-minus">−</button>
+                <strong id="din-guest-num" style="min-width:20px;text-align:center;">2</strong>
+                <button type="button" class="round-btn plus" id="din-guest-plus">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="field-lbl">
+              <span>2. SELECT DATE</span>
+              <input type="date" id="din-custom-date" value="2026-10-29" style="font-size:11px;border:1px solid #ddd5c9;background:var(--cream);border-radius:4px;padding:3px 8px;color:var(--dark);">
+            </div>
+            <div class="date-chip-grid" id="din-date-chips"></div>
+          </div>
+
+          <div>
+            <div class="field-lbl" style="margin-bottom:8px;">3. SELECT MEAL PERIOD</div>
+            <div class="meal-list" id="din-meal-list">
+              <div class="meal-card" data-meal="Royal Lunch" data-window="12:30 PM – 03:00 PM">
+                <div>
+                  <strong style="font-family:var(--serif);font-size:15px;color:var(--dark);display:block;">ROYAL LUNCH</strong>
+                  <span style="font-size:12px;color:var(--muted);">Traditional Maratha Thali • Shirkul Courtyard</span>
+                </div>
+                <span style="font-size:12px;font-weight:600;color:var(--dark);">12:30 PM – 03:00 PM</span>
+              </div>
+              <div class="meal-card" data-meal="Palace High Tea" data-window="04:30 PM – 06:00 PM">
+                <div>
+                  <strong style="font-family:var(--serif);font-size:15px;color:var(--dark);display:block;">PALACE HIGH TEA</strong>
+                  <span style="font-size:12px;color:var(--muted);">Konkani Artisanal Pastries • Verandah Gallery</span>
+                </div>
+                <span style="font-size:12px;font-weight:600;color:var(--dark);">04:30 PM – 06:00 PM</span>
+              </div>
+              <div class="meal-card is-selected" data-meal="Candlelight Dinner" data-window="07:30 PM – 10:30 PM">
+                <div>
+                  <strong style="font-family:var(--serif);font-size:15px;color:var(--dark);display:block;">CANDLELIGHT DINNER <span class="step-badge-red" style="font-size:9px;margin-left:6px;">SIGNATURE</span></strong>
+                  <span style="font-size:12px;color:var(--muted);">Royal Bhonsle Degustation • Live Sitar Ambience</span>
+                </div>
+                <span style="font-size:12px;font-weight:700;color:var(--red);">07:30 PM – 10:30 PM</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="field-lbl" style="margin-bottom:8px;">
+              <span>4. EXACT SEATING TIME</span>
+              <span style="color:var(--red);font-weight:600;text-transform:none;">15-min grace window</span>
+            </div>
+            <div class="time-grid" id="din-time-grid"></div>
+          </div>
+
+          <div>
+            <div class="field-lbl" style="margin-bottom:8px;">5. CELEBRATING AN OCCASION?</div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;" id="din-occasions">
+              <button type="button" class="chip-btn" data-occ="Casual Dining">CASUAL DINING</button>
+              <button type="button" class="chip-btn is-selected-dark" data-occ="Romantic Date / Anniversary">✓ ROMANTIC DATE / ANNIVERSARY</button>
+              <button type="button" class="chip-btn" data-occ="Birthday">BIRTHDAY</button>
+              <button type="button" class="chip-btn" data-occ="Royal Celebration">ROYAL CELEBRATION</button>
+            </div>
+          </div>
+
+          <div>
+            <button type="button" class="book-cta-solid" id="din-to-2">CONTINUE TO CHOOSE AMBIENCE →</button>
+            <p style="text-align:center;font-size:11px;color:var(--muted);margin:10px 0 0;">✓ No payment required • Instant table lock • Free cancellation up to 2 hours prior</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2: AMBIENCE & CUISINE -->
+      <section class="drawer-sheet is-hidden" id="din-step-2">
+        <div class="drawer-top-bar">
+          <button type="button" class="btn-back-link" id="din-back-1">← BACK TO STEP 1</button>
+          <span class="step-badge-cream">• STEP 2 OF 3</span>
+          <a class="close-x-btn" href="book.html" aria-label="Close">×</a>
+        </div>
+
+        <div style="font-size:11px;letter-spacing:1.2px;color:var(--muted);text-transform:uppercase;margin-bottom:6px;">TABLE RESERVATION • AMBIENCE &amp; CURATION</div>
+        <h2 class="booking-title" style="font-size:30px;margin-bottom:20px;">CHOOSE YOUR PALACE SETTING &amp; CUISINE</h2>
+
+        <div class="field-lbl" style="margin-bottom:10px;">
+          <span>CHOOSE YOUR AMBIENCE (SELECT 1)</span>
+          <span style="font-weight:500;text-transform:none;">3 venues available</span>
+        </div>
+
+        <div id="din-amb-list"></div>
+
+        <div style="margin-top:20px;">
+          <div class="field-lbl" style="margin-bottom:10px;">
+            <span>DIETARY PREFERENCES</span>
+            <span style="font-weight:500;text-transform:none;">Multi-select</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;" id="din-diet-pills">
+            <button type="button" class="chip-btn is-selected-dark" data-diet="Malvani Seafood & Konkani">✓ Malvani Seafood &amp; Konkani</button>
+            <button type="button" class="chip-btn" data-diet="Pure Vegetarian">+ Pure Vegetarian</button>
+            <button type="button" class="chip-btn" data-diet="Jain Food Preparation">+ Jain Food Preparation</button>
+            <button type="button" class="chip-btn" data-diet="Nut & Shellfish Allergy">+ Nut &amp; Shellfish Allergy</button>
+          </div>
+        </div>
+
+        <div style="margin-top:20px;">
+          <div class="field-lbl" style="margin-bottom:8px;">
+            <span>SPECIAL REQUESTS &amp; OCCASION NOTES</span>
+            <span style="font-weight:500;text-transform:none;">optional</span>
+          </div>
+          <textarea class="field-textarea" id="din-notes" maxlength="240" placeholder="Special red rose petal rangoli arranged &amp; private sitar seating requested..."></textarea>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:4px;">
+            <span>Personal concierge confirmation provided upon receipt</span>
+            <span id="din-notes-count">0/240</span>
+          </div>
+        </div>
+
+        <div style="margin-top:22px;">
+          <button type="button" class="book-cta-solid" id="din-to-3">CONTINUE TO GUEST DETAILS →</button>
+          <p style="text-align:center;font-size:11px;color:var(--muted);margin:10px 0 0;">Zero advance deposit • Pay at palace table • Instant WhatsApp confirmation</p>
+        </div>
+      </section>
+
+      <!-- STEP 3: GUEST DETAILS -->
+      <section class="drawer-sheet is-hidden" id="din-step-3">
+        <div class="drawer-top-bar">
+          <button type="button" class="btn-back-link" id="din-back-2">← BACK TO STEP 2</button>
+          <span class="step-badge-cream">• STEP 3 OF 3</span>
+          <a class="close-x-btn" href="book.html" aria-label="Close">×</a>
+        </div>
+
+        <div style="text-align:center;margin-bottom:20px;">
+          <h2 class="booking-title" style="font-size:32px;">GUEST DETAILS</h2>
+          <p class="booking-sub">Tell us who we are welcoming to the palace.</p>
+        </div>
+
+        <div style="background:var(--cream-2);border-radius:6px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;font-size:13px;">
+          <span id="din-step3-banner">Central Courtyard • 29 Oct • 08:00 PM • 2 Guests • Malvani</span>
+          <button type="button" id="din-edit-summary" style="background:none;border:0;color:var(--red);font-size:11px;font-weight:700;cursor:pointer;">EDIT</button>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="field-group">
+            <label for="din-g-name">PRINCIPAL GUEST FULL NAME *</label>
+            <input class="field-input" id="din-g-name" type="text" value="Chawan Gurunath" required>
+          </div>
+          <div class="field-group">
+            <label for="din-g-phone">WHATSAPP CONTACT * <span class="pill-verified">✓ Pass sent here</span></label>
+            <input class="field-input" id="din-g-phone" type="tel" value="+91 98765 43210" required>
+          </div>
+          <div class="field-group">
+            <label for="din-g-email">EMAIL ADDRESS *</label>
+            <input class="field-input" id="din-g-email" type="email" value="Chawan@example.com" required>
+          </div>
+
+          <div>
+            <div class="field-lbl" style="margin-bottom:8px;">SPECIAL REQUESTS (OPTIONAL)</div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;" id="din-extras">
+              <label class="chip-btn" style="display:inline-flex;align-items:center;gap:6px;"><input type="checkbox" value="Anniversary Decor" checked style="accent-color:var(--red);"> Anniversary Decor</label>
+              <label class="chip-btn" style="display:inline-flex;align-items:center;gap:6px;"><input type="checkbox" value="Eggless Cake" checked style="accent-color:var(--red);"> Eggless Cake</label>
+              <label class="chip-btn" style="display:inline-flex;align-items:center;gap:6px;"><input type="checkbox" value="Mild Spice" style="accent-color:var(--red);"> Mild Spice</label>
+            </div>
+          </div>
+
+          <div style="background:rgba(255,218,213,0.3);border:1px solid rgba(139,38,30,0.18);border-radius:6px;padding:12px 16px;font-size:12px;">
+            <strong style="color:var(--red);display:block;">ZERO ADVANCE NEEDED - ₹0 TODAY</strong>
+            <span style="color:var(--muted);">Settle your bill post-dining at the palace. Table held for 20 mins.</span>
+          </div>
+
+          <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dark);cursor:pointer;">
+            <input type="checkbox" id="din-wa-pass" checked style="accent-color:var(--red);">
+            <span id="din-wa-lbl">Send digital Gate Pass &amp; valet directions to WhatsApp (+91 98765 43210)</span>
+          </label>
+
+          <button type="button" class="book-cta-solid" id="din-submit">RESERVE TABLE (FREE) →</button>
+          <p style="text-align:center;font-size:11px;color:var(--muted);margin:0;">Instant WhatsApp confirmation • Free cancellation up to 2 hours prior</p>
+        </div>
+      </section>
+
+      <!-- STEP 4: CONFIRMED -->
+      <section id="din-step-4" class="is-hidden">
+        <div class="confirm-card">
+          <div class="confirm-arch">
+            <img src="assets/book/a8038e0eacde25f3.svg" alt="" style="position:absolute;inset:0;width:100%;height:48px;object-fit:contain;opacity:0.6;">
+            <span class="confirm-check">
+              <img src="assets/book/d10aedb42d20ed70.svg" alt="" width="20" height="20">
+            </span>
+          </div>
+          <h1>DINING RESERVATION CONFIRMED!</h1>
+          <p class="booking-sub">Thank you for choosing Sawantwadi Palace. Your royal table reservation has been recorded in the royal khansama registry.</p>
+
+          <div class="confirm-summary-box">
+            <div class="confirm-summary-left">
+              <img id="din-cf-img" src="assets/book/3e9c8c026ee9dbc1.png" alt="">
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+                  <strong id="din-cf-amb" style="font-family:var(--serif);font-size:18px;color:var(--dark);">CENTRAL COURTYARD</strong>
+                  <span id="din-cf-meal" class="pill-tag-red">CANDLELIGHT DINNER</span>
+                </div>
+                <div id="din-cf-when" style="font-size:13px;color:var(--dark);margin-bottom:4px;">29 Oct 2026 • 08:00 PM</div>
+                <div id="din-cf-meta" style="font-size:12px;color:var(--muted);margin-bottom:4px;">2 Guests • Table #07 (Quadrangle)</div>
+                <div id="din-cf-occ" style="font-size:12px;color:var(--red);">Romantic Date / Anniversary</div>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:10px;letter-spacing:0.8px;color:var(--muted);text-transform:uppercase;">BOOKING REFERENCE</div>
+              <div id="din-cf-ref" style="font-family:var(--serif);font-size:20px;font-weight:700;color:var(--dark);margin:4px 0 8px;">SWP-TBL-4209</div>
+              <div style="font-size:10px;letter-spacing:0.8px;color:var(--muted);text-transform:uppercase;">ADVANCE PAID</div>
+              <div style="font-family:var(--serif);font-size:20px;font-weight:700;color:var(--red);margin:2px 0;">₹0 <small style="font-family:var(--sans);font-size:11px;color:var(--muted);">(Complimentary Hold)</small></div>
+              <span class="pill-verified" style="margin-top:6px;display:inline-block;">• CONFIRMED</span>
+            </div>
+          </div>
+
+          <div class="confirm-actions-stack">
+            <a class="book-cta-solid" id="din-view-link" href="manage-booking.html">VIEW BOOKING DETAILS</a>
+            <div class="confirm-actions-row">
+              <button type="button" class="book-cta-outline" id="din-dl-btn">
+                <img src="assets/book/63d0e5bf2c7fa059.svg" alt="" width="12" height="12">
+                <span>DOWNLOAD CONFIRMATION</span>
+              </button>
+              <a class="book-cta-outline" href="manage-booking.html">
+                <img src="assets/book/2b74691ae8f5742d.svg" alt="" width="12" height="12">
+                <span>MANAGE BOOKING</span>
+              </a>
+            </div>
+          </div>
+          <p style="font-size:11px;color:var(--muted);margin:16px 0 0;">A confirmation voucher with palace arrival directions has been dispatched to your email address.</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="brand">
+        <img class="logo" src="assets/img/logo-footer.png" alt="Sawantwadi Palace">
+        <p>An 18th-century sanctuary of art, royal heritage, and Konkan hospitality. Located in Sindhudurg, Maharashtra.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram"><img src="assets/icons/soc-instagram.svg" alt="" width="12.25" height="12.25"></a>
+          <a href="#" aria-label="Facebook"><img src="assets/icons/soc-facebook.svg" alt="" width="7.98" height="14"></a>
+          <a href="#" aria-label="YouTube"><img src="assets/icons/soc-youtube.svg" alt="" width="14.93" height="10.5"></a>
+          <a href="#" aria-label="Pinterest"><img src="assets/icons/soc-pinterest.svg" alt="" width="13.56" height="13.56"></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>EXPLORE</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="stay.html">Suites &amp; Stay</a></li>
+          <li><a href="dining.html">Culinary Journey</a></li>
+          <li><a href="weddings.html">Weddings &amp; Galas</a></li>
+          <li><a href="arts.html">Ganjifa Art</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>RESERVATIONS</h4>
+        <ul>
+          <li><a href="manage-booking.html">Manage Booking</a></li>
+          <li>Terms &amp; Conditions</li>
+          <li>Privacy Policy</li>
+          <li>Cancellation Policy</li>
+          <li>Heritage Etiquette</li>
+        </ul>
+      </div>
+      <div class="location">
+        <h4>LOCATION</h4>
+        <p>Sawantwadi Palace, NH17, Sindhudurg, Khasbiwada, Sawantwadi, Maharashtra 416510</p>
+        <div class="kv"><b>Email</b> &nbsp; &nbsp; : info@sawantwadipalace.com</div>
+        <div class="kv"><b>Mobile</b> : +91 9999999999</div>
+      </div>
+    </div>
+    <div class="copyright">© 2025 Sawantwadi Palace Boutique Art Hotel. All Rights Reserved.</div>
+  </footer>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="booking.js"></script>
+<script src="animations.js"></script>
+<script src="script.js"></script>
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var MEAL_TIMES = {
+    "Royal Lunch": ["12:30 PM", "01:00 PM", "01:30 PM", "02:00 PM"],
+    "Palace High Tea": ["04:30 PM", "05:00 PM", "05:15 PM", "05:30 PM"],
+    "Candlelight Dinner": ["07:30 PM", "08:00 PM", "08:30 PM", "09:00 PM"]
+  };
+  var DATES = [
+    { dow: "TODAY", label: "28 OCT", iso: "2026-10-28" },
+    { dow: "TOMORROW", label: "29 OCT", iso: "2026-10-29" },
+    { dow: "FRI", label: "30 OCT", iso: "2026-10-30" },
+    { dow: "SAT", label: "31 OCT", iso: "2026-10-31" },
+    { dow: "SUN", label: "01 NOV", iso: "2026-11-01" },
+    { dow: "MON", label: "02 NOV", iso: "2026-11-02" }
+  ];
+
+  var state = {
+    guests: 2,
+    dateIso: "2026-10-29",
+    dateLabel: "29 OCT",
+    meal: "Candlelight Dinner",
+    time: "08:00 PM",
+    occasion: "Romantic Date / Anniversary",
+    ambienceId: params.get("ambience") || "courtyard",
+    diets: ["Malvani Seafood & Konkani"],
+    notes: "",
+    confirmedRecord: null
+  };
+
+  function showStep(n) {
+    for (var i = 1; i <= 4; i++) {
+      document.getElementById("din-step-" + i).classList.toggle("is-hidden", i !== n);
+    }
+    if (n === 2) renderAmbienceList();
+    if (n === 3) {
+      var amb = getAmbience();
+      document.getElementById("din-step3-banner").textContent =
+        amb.name + " • " + SWPBooking.formatShortDate(state.dateIso) + " • " + state.time + " • " + state.guests + " Guests • " + state.diets[0];
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function getAmbience() {
+    for (var i = 0; i < SWPBooking.DINING_AMBIENCES.length; i++) {
+      if (SWPBooking.DINING_AMBIENCES[i].id === state.ambienceId) return SWPBooking.DINING_AMBIENCES[i];
+    }
+    return SWPBooking.DINING_AMBIENCES[0];
+  }
+
+  function renderDates() {
+    var wrap = document.getElementById("din-date-chips");
+    wrap.innerHTML = DATES.map(function (d) {
+      var cls = d.iso === state.dateIso ? " is-selected" : "";
+      return '<button type="button" class="date-chip' + cls + '" data-iso="' + d.iso + '"><small>' + d.dow + '</small><b>' + d.label + '</b></button>';
+    }).join("");
+    wrap.querySelectorAll(".date-chip").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.dateIso = btn.getAttribute("data-iso");
+        document.getElementById("din-custom-date").value = state.dateIso;
+        renderDates();
+      });
+    });
+  }
+
+  function renderTimes() {
+    var slots = MEAL_TIMES[state.meal] || MEAL_TIMES["Candlelight Dinner"];
+    if (slots.indexOf(state.time) === -1) state.time = slots[1] || slots[0];
+    var wrap = document.getElementById("din-time-grid");
+    wrap.innerHTML = slots.map(function (t) {
+      var cls = t === state.time ? " is-selected-red" : "";
+      return '<button type="button" class="chip-btn' + cls + '" data-time="' + t + '">' + t + '</button>';
+    }).join("");
+    wrap.querySelectorAll("[data-time]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.time = b.getAttribute("data-time");
+        renderTimes();
+      });
+    });
+  }
+
+  function renderAmbienceList() {
+    var wrap = document.getElementById("din-amb-list");
+    wrap.innerHTML = SWPBooking.DINING_AMBIENCES.map(function (a) {
+      var selected = a.id === state.ambienceId;
+      return (
+        '<div class="ambience-select-card' + (selected ? ' is-selected' : '') + '" data-amb="' + a.id + '">' +
+          '<img class="thumb" src="' + a.img + '" alt="' + a.name + '">' +
+          '<div>' +
+            '<strong style="font-family:var(--serif);font-size:16px;color:var(--dark);display:block;margin-bottom:4px;">' + a.name.toUpperCase() + (a.badge ? ' <span class="step-badge-red" style="font-size:9px;margin-left:6px;">' + a.badge + '</span>' : '') + '</strong>' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">' +
+              a.tags.map(function (tg) { return '<span class="suite-chip">' + tg + '</span>'; }).join("") +
+            '</div>' +
+            '<p style="margin:0;font-size:12px;line-height:18px;color:var(--muted);">' + a.desc + '</p>' +
+          '</div>' +
+          '<div style="width:22px;height:22px;border-radius:999px;border:1.5px solid ' + (selected ? 'var(--red)' : '#ccc') + ';background:' + (selected ? 'var(--red)' : 'transparent') + ';color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;">' + (selected ? '✓' : '') + '</div>' +
+        '</div>'
+      );
+    }).join("");
+    wrap.querySelectorAll("[data-amb]").forEach(function (card) {
+      card.addEventListener("click", function () {
+        state.ambienceId = card.getAttribute("data-amb");
+        renderAmbienceList();
+      });
+    });
+  }
+
+  document.getElementById("din-guest-minus").addEventListener("click", function () {
+    if (state.guests > 1) state.guests--;
+    document.getElementById("din-guest-num").textContent = state.guests;
+    document.getElementById("din-guests-title").textContent = state.guests + " Guest" + (state.guests > 1 ? "s" : "");
+  });
+  document.getElementById("din-guest-plus").addEventListener("click", function () {
+    if (state.guests < 16) state.guests++;
+    document.getElementById("din-guest-num").textContent = state.guests;
+    document.getElementById("din-guests-title").textContent = state.guests + " Guests";
+  });
+  document.getElementById("din-custom-date").addEventListener("change", function (e) {
+    state.dateIso = e.target.value || "2026-10-29";
+    renderDates();
+  });
+
+  document.querySelectorAll("#din-meal-list .meal-card").forEach(function (card) {
+    card.addEventListener("click", function () {
+      state.meal = card.getAttribute("data-meal");
+      document.querySelectorAll("#din-meal-list .meal-card").forEach(function (c) {
+        c.classList.toggle("is-selected", c === card);
+      });
+      renderTimes();
+    });
+  });
+
+  document.querySelectorAll("#din-occasions [data-occ]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.occasion = btn.getAttribute("data-occ");
+      document.querySelectorAll("#din-occasions [data-occ]").forEach(function (b) {
+        var active = b === btn;
+        b.classList.toggle("is-selected-dark", active);
+        b.textContent = (active ? "✓ " : "") + b.getAttribute("data-occ").toUpperCase();
+      });
+    });
+  });
+
+  document.querySelectorAll("#din-diet-pills [data-diet]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var val = btn.getAttribute("data-diet");
+      var idx = state.diets.indexOf(val);
+      if (idx === -1) state.diets.push(val);
+      else if (state.diets.length > 1) state.diets.splice(idx, 1);
+      var active = state.diets.indexOf(val) !== -1;
+      btn.classList.toggle("is-selected-dark", active);
+      btn.textContent = (active ? "✓ " : "+ ") + val;
+    });
+  });
+
+  document.getElementById("din-notes").addEventListener("input", function (e) {
+    state.notes = e.target.value;
+    document.getElementById("din-notes-count").textContent = state.notes.length + "/240";
+  });
+
+  document.getElementById("din-g-phone").addEventListener("input", function (e) {
+    document.getElementById("din-wa-lbl").textContent =
+      "Send digital Gate Pass & valet directions to WhatsApp (" + (e.target.value || "+91 98765 43210") + ")";
+  });
+
+  document.getElementById("din-to-2").addEventListener("click", function () { showStep(2); });
+  document.getElementById("din-back-1").addEventListener("click", function () { showStep(1); });
+  document.getElementById("din-to-3").addEventListener("click", function () { showStep(3); });
+  document.getElementById("din-back-2").addEventListener("click", function () { showStep(2); });
+  document.getElementById("din-edit-summary").addEventListener("click", function () { showStep(1); });
+
+  document.getElementById("din-submit").addEventListener("click", function () {
+    var amb = getAmbience();
+    var ref = SWPBooking.generateRef("SWP-TBL");
+    var gName = document.getElementById("din-g-name").value.trim() || "Chawan Gurunath";
+    var gPhone = document.getElementById("din-g-phone").value.trim() || "+91 98765 43210";
+    var gEmail = document.getElementById("din-g-email").value.trim() || "Chawan@example.com";
+    var extras = [];
+    document.querySelectorAll("#din-extras input:checked").forEach(function (c) { extras.push(c.value); });
+
+    var record = SWPBooking.create({
+      ref: ref,
+      type: "dining",
+      status: "upcoming",
+      statusLabel: "Confirmed • Upcoming Dining",
+      title: amb.name + " Dining",
+      detailTitle: amb.name + " — " + state.meal,
+      subtitle: amb.desc,
+      specs: amb.tableCode + " • " + state.meal,
+      area: amb.name,
+      view: state.meal,
+      roomNo: amb.tableCode,
+      wing: amb.name.toUpperCase() + " • ROYAL CULINARY",
+      img: amb.img,
+      heroImg: amb.img,
+      checkIn: state.dateIso,
+      checkOut: state.dateIso,
+      checkInLabel: SWPBooking.formatShortDate(state.dateIso),
+      checkOutLabel: state.time + " IST",
+      nights: 1,
+      adults: state.guests,
+      children: 0,
+      guestsSummary: state.meal + " • " + state.guests + " Guests",
+      guestName: gName,
+      phone: gPhone,
+      email: gEmail,
+      baseAmount: 0,
+      taxAmount: 0,
+      totalAmount: 0,
+      paidAmount: 0,
+      balanceDue: 0,
+      paymentMethod: "Complimentary Table Hold (Pay at Palace)",
+      txnId: "FREE-HOLD-" + ref.slice(-4),
+      passId: "#TBL-" + ref.slice(-4),
+      createdAt: "TODAY",
+      preferences: {
+        bed: amb.tableCode,
+        arrival: SWPBooking.formatShortDate(state.dateIso) + " • " + state.time,
+        occasion: state.occasion + (extras.length ? " • " + extras.join(", ") : "") + (state.notes ? " • " + state.notes : "")
+      }
+    });
+
+    state.confirmedRecord = record;
+    document.getElementById("din-cf-img").src = amb.img;
+    document.getElementById("din-cf-amb").textContent = amb.name.toUpperCase();
+    document.getElementById("din-cf-meal").textContent = state.meal.toUpperCase();
+    document.getElementById("din-cf-when").textContent = record.checkInLabel + " • " + state.time;
+    document.getElementById("din-cf-meta").textContent = state.guests + " Guests • " + amb.tableCode;
+    document.getElementById("din-cf-occ").textContent = state.occasion;
+    document.getElementById("din-cf-ref").textContent = record.ref;
+    document.getElementById("din-view-link").href = "manage-booking.html?ref=" + encodeURIComponent(record.ref);
+    showStep(4);
+  });
+
+  document.getElementById("din-dl-btn").addEventListener("click", function () {
+    SWPBooking.printVoucher(state.confirmedRecord);
+  });
+
+  renderDates();
+  renderTimes();
+})();
+</script>
+</body>
+</html>

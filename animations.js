@@ -40,6 +40,8 @@
     ".suites-stage",         /* Dynamic suite panel + pinned conveyor */
     ".art-gallery",          /* Autonomous card dealing -> merge -> reopen */
     "#art-lightbox",         /* Physical card-pick lightbox */
+    ".booking-flow",         /* Multi-step booking flows & dynamic portal panels */
+    ".book-cards-grid",      /* Book Now 3-card directional entrance */
     ".marquee-track",        /* Continuous infinite CSS marquee */
     ".dining-marquee-track"  /* Continuous infinite CSS marquee */
   ].join(", ");

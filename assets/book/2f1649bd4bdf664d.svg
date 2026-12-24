@@ -1,0 +1,42 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="SVG" clip-path="url(#clip0_0_129)">
+<path id="Vector" d="M0 0H120V120H0V0V0" fill="white"/>
+<path id="Vector_2" d="M10 10H40V10V40V40H10V40V10V10V10" fill="#181615"/>
+<path id="Vector_3" d="M15 15H35V15V35V35H15V35V15V15V15" fill="white"/>
+<path id="Vector_4" d="M20 20H30V20V30V30H20V30V20V20V20" fill="#181615"/>
+<path id="Vector_5" d="M80 10H110V10V40V40H80V40V10V10V10" fill="#181615"/>
+<path id="Vector_6" d="M85 15H105V15V35V35H85V35V15V15V15" fill="white"/>
+<path id="Vector_7" d="M90 20H100V20V30V30H90V30V20V20V20" fill="#181615"/>
+<path id="Vector_8" d="M10 80H40V80V110V110H10V110V80V80V80" fill="#181615"/>
+<path id="Vector_9" d="M15 85H35V85V105V105H15V105V85V85V85" fill="white"/>
+<path id="Vector_10" d="M20 90H30V90V100V100H20V100V90V90V90" fill="#181615"/>
+<path id="Vector_11" d="M48 12H54V12V18V18H48V18V12V12V12" fill="#181615"/>
+<path id="Vector_12" d="M58 12H64V12V18V18H58V18V12V12V12" fill="#181615"/>
+<path id="Vector_13" d="M68 18H74V18V24V24H68V24V18V18V18" fill="#181615"/>
+<path id="Vector_14" d="M48 28H56V28V34V34H48V34V28V28V28" fill="#181615"/>
+<path id="Vector_15" d="M62 26H68V26V38V38H62V38V26V26V26" fill="#181615"/>
+<path id="Vector_16" d="M14 48H20V48V56V56H14V56V48V48V48" fill="#181615"/>
+<path id="Vector_17" d="M24 58H34V58V64V64H24V64V58V58V58" fill="#181615"/>
+<path id="Vector_18" d="M12 68H20V68V74V74H12V74V68V68V68" fill="#181615"/>
+<path id="Vector_19" d="M50 46H70C72.2077 46 74 47.7923 74 50V70C74 72.2077 72.2077 74 70 74H50C47.7923 74 46 72.2077 46 70V50C46 47.7923 47.7923 46 50 46V46" fill="#8B261E"/>
+<path id="Vector_20" d="M52 60C52 64.4153 55.5847 68 60 68C64.4153 68 68 64.4153 68 60C68 55.5847 64.4153 52 60 52C55.5847 52 52 55.5847 52 60V60" fill="white"/>
+<path id="Vector_21" d="M60 55L63 59H57L60 55V55" fill="#8B261E"/>
+<path id="Vector_22" d="M58.5 63C58.5 63.8279 59.1721 64.5 60 64.5C60.8279 64.5 61.5 63.8279 61.5 63C61.5 62.1721 60.8279 61.5 60 61.5C59.1721 61.5 58.5 62.1721 58.5 63V63" fill="#8B261E"/>
+<path id="Vector_23" d="M80 48H88V48V54V54H80V54V48V48V48" fill="#181615"/>
+<path id="Vector_24" d="M94 52H108V52V58V58H94V58V52V52V52" fill="#181615"/>
+<path id="Vector_25" d="M86 64H94V64V72V72H86V72V64V64V64" fill="#181615"/>
+<path id="Vector_26" d="M100 66H108V66V72V72H100V72V66V66V66" fill="#181615"/>
+<path id="Vector_27" d="M48 82H56V82V88V88H48V88V82V82V82" fill="#181615"/>
+<path id="Vector_28" d="M62 80H68V80V94V94H62V94V80V80V80" fill="#181615"/>
+<path id="Vector_29" d="M74 84H82V84V90V90H74V90V84V84V84" fill="#181615"/>
+<path id="Vector_30" d="M52 96H68V96V102V102H52V102V96V96V96" fill="#181615"/>
+<path id="Vector_31" d="M76 96H88V96V102V102H76V102V96V96V96" fill="#181615"/>
+<path id="Vector_32" d="M94 88H108V88V102V102H94V102V88V88V88" fill="#181615"/>
+<path id="Vector_33" d="M98 92H104V92V98V98H98V98V92V92V92" fill="white"/>
+</g>
+<defs>
+<clipPath id="clip0_0_129">
+<rect width="120" height="120" fill="white"/>
+</clipPath>
+</defs>
+</svg>

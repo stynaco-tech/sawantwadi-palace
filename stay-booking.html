@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reserve Your Stay — Sawantwadi Palace</title>
+<meta name="description" content="Select your arrival dates and choose from six exclusive Dashavatara suites at Sawantwadi Palace.">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Marcellus&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="palace-loader.css">
+<script src="palace-loader.js"></script>
+</head>
+<body>
+<div class="page">
+
+  <header data-nav-state="pending" class="header">
+    <a class="logo" href="index.html"><img src="assets/img/logo.png" alt="Sawantwadi Palace Boutique Art Hotel"></a>
+    <div class="right">
+      <nav id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="stay.html" style="color:var(--red);">Stay</a>
+        <a href="dining.html">Culinary</a>
+        <a href="arts.html">Art &amp; Heritage</a>
+        <a href="weddings.html">Weddings &amp; Events</a>
+        <a href="about.html">About us</a>
+      </nav>
+      <a class="manage" href="manage-booking.html"><img src="assets/icons/calendar.svg" alt="">Manage Booking</a>
+      <a class="btn btn-primary book" href="book.html">BOOK NOW</a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main class="book-main booking-flow">
+
+    <!-- Stepper Navigation -->
+    <div class="stay-stepper-wrap">
+      <div class="stay-stepper" id="stay-stepper">
+        <button type="button" class="stay-step-tab is-active" data-step="1">
+          <span class="s-title">♦ 01 DATES &amp; GUESTS</span>
+          <span class="s-sub">When would you like to arrive?</span>
+        </button>
+        <button type="button" class="stay-step-tab" data-step="2">
+          <span class="s-title">○ 02 SELECT SUITE</span>
+          <span class="s-sub">Find your perfect royal stay</span>
+        </button>
+        <button type="button" class="stay-step-tab" data-step="3">
+          <span class="s-title">○ 03 GUEST DETAILS</span>
+          <span class="s-sub">Tell us how you like to stay</span>
+        </button>
+        <button type="button" class="stay-step-tab" data-step="4">
+          <span class="s-title">○ 04 PAYMENT</span>
+          <span class="s-sub">Safe card, UPI &amp; NetBanking</span>
+        </button>
+        <button type="button" class="stay-step-tab" data-step="5">
+          <span class="s-title">○ 05 CONFIRMATION</span>
+          <span class="s-sub">Get ready for Sawantwadi!</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="booking-wrap">
+
+      <!-- STEP 1: DATES & GUESTS -->
+      <section id="stay-step-1">
+        <div class="stay-step1-grid">
+          <div>
+            <div class="booking-eyebrow">EXCLUSIVE ROYAL SANCTUARY</div>
+            <h1 class="booking-title">RESERVE YOUR STAY</h1>
+            <p class="booking-sub">Experience the timeless legacy of the Bhosales. Where royal heritage meets contemporary boutique hospitality.</p>
+
+            <div class="widget-box">
+              <div class="widget-head">
+                <span class="widget-head-title">♦ PALACE RESERVATION WIDGET</span>
+                <span class="best-rate-badge">
+                  <img src="assets/book/f549f2e5d483a17e.svg" alt="" width="12" height="12">
+                  <span>Best Available Palace Rates</span>
+                </span>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field-group">
+                  <label for="st-checkin">CHECK-IN DATE</label>
+                  <input class="field-input" id="st-checkin" type="date" value="2026-10-29">
+                </div>
+                <div class="field-group">
+                  <label for="st-checkout">CHECK-OUT DATE</label>
+                  <input class="field-input" id="st-checkout" type="date" value="2026-10-31">
+                </div>
+                <div class="field-group">
+                  <label for="st-adults">ADULTS (AGE 12+)</label>
+                  <select class="field-select" id="st-adults">
+                    <option value="1">1 Adult</option>
+                    <option value="2" selected>2 Adults</option>
+                    <option value="3">3 Adults</option>
+                    <option value="4">4 Adults</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="st-children">CHILDREN (0–11 YRS)</label>
+                  <select class="field-select" id="st-children">
+                    <option value="0" selected>0 Children</option>
+                    <option value="1">1 Child</option>
+                    <option value="2">2 Children</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="priv-box">
+                <h4>♦ DIRECT BOOKING PRIVILEGES</h4>
+                <ul>
+                  <li>Complimentary Royal High Tea in Palace Verandah</li>
+                  <li>Private Ganjifa Art Palace Tour with Resident Curator</li>
+                  <li>Bespoke Butler Service &amp; Flexible Cancellation up to 72 hrs</li>
+                </ul>
+              </div>
+
+              <button type="button" class="book-cta-solid" id="btn-check-avail">
+                <span>CHECK PALACE AVAILABILITY →</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="stay-hero-photo">
+            <img src="assets/book/ca3a0e1026918f3f.png" alt="Sawantwadi Palace Inner Courtyard">
+          </div>
+        </div>
+
+        <div class="stay-mini-pillars">
+          <div class="stay-mini-card">
+            <img src="assets/book/d69c59a8318dc94d.svg" alt="" width="24" height="24">
+            <h4>SIX EXCLUSIVE SUITES</h4>
+            <p>Intimate, bespoke sanctuary</p>
+          </div>
+          <div class="stay-mini-card">
+            <img src="assets/book/5cb6dabc1bb657b7.svg" alt="" width="24" height="24">
+            <h4>HERITAGE STAY</h4>
+            <p>Royal Bhosale legacy</p>
+          </div>
+          <div class="stay-mini-card">
+            <img src="assets/book/5028a128b2c7e6e3.svg" alt="" width="24" height="24">
+            <h4>ROYAL DINING</h4>
+            <p>Authentic Konkani culinary art</p>
+          </div>
+          <div class="stay-mini-card">
+            <img src="assets/book/4bf1f6401f31f7cb.svg" alt="" width="24" height="24">
+            <h4>COURTYARD VIEW</h4>
+            <p>Carved teak colonnades</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2: SELECT SUITE -->
+      <section id="stay-step-2" class="is-hidden">
+        <div style="text-align:center;">
+          <div class="booking-eyebrow" style="justify-content:center;">THE DASHAVATARA COLLECTION</div>
+          <h2 class="booking-title">CHOOSE YOUR SUITE</h2>
+          <p class="booking-sub" style="max-width:560px;margin:0 auto;">Six private sanctuary suites, each thoughtfully crafted around the divine incarnations of Lord Vishnu.</p>
+          <div class="stay-summary-pill">
+            <span><img src="assets/book/27a9c01a7aced491.svg" alt="" width="13" height="14" style="vertical-align:-2px;margin-right:6px;"><strong id="pill-dates-text">29 Oct 2026 – 31 Oct 2026</strong></span>
+            <span>•</span>
+            <span><img src="assets/book/6fd3364726a0c2ab.svg" alt="" width="14" height="14" style="vertical-align:-2px;margin-right:6px;"><strong id="pill-guests-text">2 Adults</strong></span>
+            <span>•</span>
+            <button type="button" id="btn-modify-dates">MODIFY DATES ↕</button>
+          </div>
+        </div>
+
+        <div class="suite-pick-grid" id="suite-pick-grid"></div>
+
+        <div class="direct-privileges-strip">
+          <div style="display:flex;align-items:center;gap:14px;">
+            <img src="assets/book/31959aa8dd8b602e.svg" alt="" width="34" height="34">
+            <div>
+              <strong style="font-family:var(--serif);font-size:14px;color:var(--dark);display:block;">DIRECT BOOKING PRIVILEGES</strong>
+              <span style="font-size:12px;color:var(--muted);">Complimentary heritage palace tour with the royal family's private Ganjifa art curator included with every reservation.</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--muted);">
+            <span><img src="assets/book/7838a09e9de4dcd0.svg" alt="" width="14" height="11" style="vertical-align:-1px;margin-right:5px;">High-Speed WiFi</span>
+            <span><img src="assets/book/3a8e07f099a9e5b2.svg" alt="" width="12" height="12" style="vertical-align:-1px;margin-right:5px;">Royal Breakfast</span>
+            <span><img src="assets/book/76cad0f10aaf03e2.svg" alt="" width="12" height="12" style="vertical-align:-1px;margin-right:5px;">Flexible Check-in</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 3: GUEST DETAILS -->
+      <section id="stay-step-3" class="is-hidden">
+        <div class="booking-eyebrow">RESERVATION STEP</div>
+        <h2 class="booking-title">GUEST DETAILS</h2>
+        <p class="booking-sub">Please provide your details to confirm your royal retreat.</p>
+
+        <div class="two-col-flow">
+          <div>
+            <div class="panel-card">
+              <div class="panel-sec-title">
+                <span>PRIMARY GUEST INFORMATION</span>
+                <span style="font-family:var(--sans);font-size:11px;color:var(--muted);font-weight:500;">* Required Fields</span>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field-group">
+                  <label for="gd-name">FULL NAME *</label>
+                  <input class="field-input" id="gd-name" type="text" value="Chawan Gurunath" required>
+                </div>
+                <div class="field-group">
+                  <label for="gd-email">EMAIL ADDRESS * <span class="pill-verified">✓ Verified</span></label>
+                  <input class="field-input" id="gd-email" type="email" value="contact@chawan.com" required>
+                </div>
+                <div class="field-group" style="grid-column:1/-1;">
+                  <label for="gd-phone">PHONE NUMBER * <span class="pill-verified">✓ OTP Verified</span></label>
+                  <div style="display:grid;grid-template-columns:120px 1fr;gap:10px;">
+                    <select class="field-select" id="gd-code">
+                      <option value="+91" selected>🇮🇳 +91 (IN)</option>
+                      <option value="+1">🇺🇸 +1 (US)</option>
+                      <option value="+44">🇬🇧 +44 (UK)</option>
+                      <option value="+971">🇦🇪 +971 (AE)</option>
+                    </select>
+                    <input class="field-input" id="gd-phone" type="tel" value="98765 43210" required>
+                  </div>
+                </div>
+              </div>
+
+              <hr style="border:0;border-top:1px solid #f0ebe2;margin:22px 0;">
+
+              <div class="panel-sec-title">
+                <span>GOVERNMENT ID VERIFICATION *</span>
+                <span class="pill-tag-red">MANDATORY CHECK-IN REQ.</span>
+              </div>
+              <div class="form-grid-2">
+                <div class="field-group">
+                  <label for="gd-id-type">DOCUMENT TYPE *</label>
+                  <select class="field-select" id="gd-id-type">
+                    <option value="Aadhaar Card" selected>Aadhaar Card</option>
+                    <option value="Passport">Passport</option>
+                    <option value="Driving Licence">Driving Licence</option>
+                    <option value="Voter ID">Voter ID</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="gd-id-num">ID NUMBER *</label>
+                  <input class="field-input" id="gd-id-num" type="text" value="XXXX-XXXX-4921" required>
+                </div>
+              </div>
+              <p style="font-size:11px;color:var(--muted);margin:8px 0 0;">Government-issued photo identification is mandatory at check-in as per local regulations. Physical card must be presented upon arrival.</p>
+
+              <hr style="border:0;border-top:1px solid #f0ebe2;margin:22px 0;">
+
+              <div class="panel-sec-title"><span>STAY DETAILS &amp; GUESTS</span></div>
+              <div class="form-grid-3">
+                <div class="field-group">
+                  <label for="gd-adults">ADULTS *</label>
+                  <select class="field-select" id="gd-adults">
+                    <option value="1">1 Adult</option>
+                    <option value="2" selected>2 Adults</option>
+                    <option value="3">3 Adults</option>
+                    <option value="4">4 Adults</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="gd-children">CHILDREN (0–11 yrs)</label>
+                  <select class="field-select" id="gd-children">
+                    <option value="0" selected>0 Children</option>
+                    <option value="1">1 Child</option>
+                    <option value="2">2 Children</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="gd-arrival">ESTIMATED ARRIVAL</label>
+                  <select class="field-select" id="gd-arrival">
+                    <option value="Standard (2:00 PM)" selected>Standard (2:00 PM)</option>
+                    <option value="Afternoon (4:00 PM)">Afternoon (4:00 PM)</option>
+                    <option value="Evening (7:00 PM)">Evening (7:00 PM)</option>
+                    <option value="Early Check-in (11:00 AM)">Early Check-in (11:00 AM)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="margin-top:20px;">
+                <div class="panel-sec-title" style="font-size:13px;">
+                  <span>GUEST INFORMATION &amp; NAMES OF STAYING PERSONS</span>
+                  <span id="staying-count-lbl" style="font-size:11px;color:var(--muted);font-weight:500;">2 Persons Registered</span>
+                </div>
+                <div id="dynamic-guest-list"></div>
+              </div>
+
+              <div style="margin-top:20px;">
+                <div class="panel-sec-title" style="font-size:13px;">
+                  <span>SPECIAL REQUESTS &amp; CONCIERGE NOTES</span>
+                  <span style="font-size:11px;color:var(--muted);font-weight:500;">Optional</span>
+                </div>
+                <p style="font-size:12px;color:var(--muted);margin:0 0 8px;">Let us know how we can tailor your stay: airport transfer from Goa (GOX/GOI), dietary preferences, anniversary arrangements, or heritage workshop timings.</p>
+                <textarea class="field-textarea" id="gd-notes" placeholder="e.g., Airport pick-up required from Mopa (GOX) around 1:30 PM, vegetarian Malvani cuisine preferences, celebrating anniversary."></textarea>
+              </div>
+
+              <div class="flow-nav-actions">
+                <button type="button" class="btn-back-link" id="btn-back-to-2">← BACK TO SUITE SELECTION</button>
+                <button type="button" class="book-cta-solid" style="width:auto;padding:14px 28px;" id="btn-to-payment">PROCEED TO PAYMENT ›</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="summary-card" id="step3-summary"></aside>
+        </div>
+      </section>
+
+      <!-- STEP 4: PAYMENT & CONFIRMATION -->
+      <section id="stay-step-4" class="is-hidden">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+          <div>
+            <div class="booking-eyebrow">PAYMENT STEP</div>
+            <h2 class="booking-title">PAYMENT &amp; CONFIRMATION</h2>
+            <p class="booking-sub">Finalize your royal sanctuary reservation with bank-grade 256-bit encryption.</p>
+          </div>
+          <div class="best-rate-badge" style="border-radius:6px;padding:10px 14px;background:var(--white);">
+            <img src="assets/book/776189ebf7438844.svg" alt="" width="16" height="16">
+            <span><strong>Bank-Grade 256-Bit SSL</strong><br><small style="font-weight:400;">RBI Compliant Payment Gateway</small></span>
+          </div>
+        </div>
+
+        <div class="two-col-flow">
+          <div class="panel-card" style="border-top:2px solid var(--red);">
+            <div class="panel-sec-title">
+              <span>SELECT PAYMENT METHOD</span>
+              <span style="font-size:10px;color:var(--muted);font-weight:600;">ALL TRANSACTIONS 100% ENCRYPTED</span>
+            </div>
+
+            <div class="pay-method-list" id="pay-methods">
+              <div class="pay-method-card is-selected" data-method="card">
+                <div>
+                  <strong style="font-size:14px;color:var(--dark);display:block;">Credit or Debit Card</strong>
+                  <span style="font-size:12px;color:var(--muted);">Instant palace confirmation &amp; zero surcharge</span>
+                </div>
+                <div class="pay-brands">
+                  <span class="pay-brand-tag">VISA</span>
+                  <span class="pay-brand-tag">MC</span>
+                  <span class="pay-brand-tag">AMEX</span>
+                  <span class="pay-brand-tag">RuPay</span>
+                </div>
+              </div>
+              <div class="pay-method-card" data-method="upi">
+                <div>
+                  <strong style="font-size:14px;color:var(--dark);display:block;">UPI / Net Banking</strong>
+                  <span style="font-size:12px;color:var(--muted);">Instant payment via any UPI app or Indian bank account</span>
+                </div>
+                <div class="pay-brands">
+                  <span class="pay-brand-tag">BHIM UPI</span>
+                  <span class="pay-brand-tag">GPay</span>
+                  <span class="pay-brand-tag">PhonePe</span>
+                </div>
+              </div>
+              <div class="pay-method-card" data-method="wire">
+                <div>
+                  <strong style="font-size:14px;color:var(--dark);display:block;">Palace Concierge Guarantee / Bank Wire <span class="pill-tag-red" style="margin-left:6px;">ROYAL SERVICE</span></strong>
+                  <span style="font-size:12px;color:var(--muted);">Hold suite with card guarantee; remit via RTGS/NEFT or on arrival</span>
+                </div>
+                <span class="pay-brand-tag">Assisted Wire</span>
+              </div>
+            </div>
+
+            <div id="pay-pane-card">
+              <div class="panel-sec-title">
+                <span>CARDHOLDER DETAILS</span>
+                <span class="pill-verified">RBI &amp; PCI-DSS Level 1 Compliant</span>
+              </div>
+              <div class="field-group" style="margin-bottom:14px;">
+                <label for="pay-cname">CARDHOLDER NAME</label>
+                <input class="field-input" id="pay-cname" type="text" value="CHAWAN GURUNATH">
+              </div>
+              <div class="field-group" style="margin-bottom:14px;">
+                <label for="pay-cnum">CARD NUMBER <span style="font-weight:500;text-transform:none;">Encrypted via SHA-256</span></label>
+                <input class="field-input" id="pay-cnum" type="text" value="4532 •••• •••• 8829">
+              </div>
+              <div class="form-grid-2">
+                <div class="field-group">
+                  <label for="pay-exp">EXPIRY DATE</label>
+                  <input class="field-input" id="pay-exp" type="text" value="08 / 28">
+                </div>
+                <div class="field-group">
+                  <label for="pay-cvv">CVV / CVC <span style="font-weight:500;">3 DIGITS</span></label>
+                  <input class="field-input" id="pay-cvv" type="password" value="842" maxlength="4">
+                </div>
+              </div>
+            </div>
+
+            <div id="pay-pane-upi" class="is-hidden">
+              <div class="guest-box" style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+                <img src="assets/book/e6ff04195cfda548.svg" alt="UPI QR" width="84" height="84">
+                <div style="flex:1;min-width:200px;">
+                  <strong style="font-size:13px;color:var(--dark);display:block;margin-bottom:6px;">Enter UPI ID or Scan Official Palace QR</strong>
+                  <input class="field-input" id="pay-upi-id" type="text" value="chawan@okaxis" placeholder="yourname@okaxis">
+                </div>
+              </div>
+            </div>
+
+            <div id="pay-pane-wire" class="is-hidden">
+              <div class="guest-box">
+                <strong style="font-size:13px;color:var(--dark);display:block;margin-bottom:6px;">Bhonsle Royal Heritage Hospitality Pvt. Ltd.</strong>
+                <p style="font-size:12px;color:var(--muted);margin:0;">Hold your dates immediately without advance charge. Our Concierge Desk will call your registered mobile within 30 minutes with NEFT/RTGS instructions.</p>
+              </div>
+            </div>
+
+            <label style="display:flex;align-items:flex-start;gap:10px;background:#faf7f2;border:1px solid #e7dfd2;border-radius:6px;padding:12px 14px;margin-top:18px;cursor:pointer;font-size:12px;color:var(--dark);">
+              <input type="checkbox" id="pay-agree" checked style="margin-top:3px;accent-color:var(--red);">
+              <span>
+                I agree to the <u>Reservation Terms</u> and confirm reading the <strong>Palace Cancellation Policy</strong>.<br>
+                <span style="color:#047857;">✓ Free cancellation up to 7 days prior to arrival (full 100% refund).</span>
+              </span>
+            </label>
+
+            <div class="flow-nav-actions">
+              <button type="button" class="btn-back-link" id="btn-back-to-3">‹ BACK TO GUEST DETAILS</button>
+              <button type="button" class="book-cta-solid" style="width:auto;padding:14px 26px;" id="btn-confirm-pay">PAY ₹34,220 &amp; CONFIRM RESERVATION →</button>
+            </div>
+          </div>
+
+          <aside>
+            <div class="summary-card" style="position:static;" id="step4-summary"></div>
+            <div class="panel-card" style="margin-top:16px;">
+              <div class="panel-sec-title" style="font-size:12px;margin-bottom:12px;">HERITAGE ASSURANCE &amp; CONCIERGE</div>
+              <div style="display:flex;flex-direction:column;gap:12px;font-size:12px;color:var(--muted);">
+                <div><strong style="color:var(--dark);">Instant Palace Confirmation</strong><br>Voucher &amp; royal itinerary sent instantly via SMS &amp; Email.</div>
+                <div><strong style="color:var(--dark);">100% Secure Checkout</strong><br>Encrypted with high-grade banking SSL algorithms.</div>
+                <div><strong style="color:var(--dark);">Concierge Assistance Hotline</strong><br>Call <strong style="color:var(--red);">+91 74989 08219</strong> for personalized arrival requests.</div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- STEP 5: CONFIRMATION -->
+      <section id="stay-step-5" class="is-hidden">
+        <div class="confirm-card">
+          <div class="confirm-arch">
+            <img src="assets/book/a8038e0eacde25f3.svg" alt="" style="position:absolute;inset:0;width:100%;height:48px;object-fit:contain;opacity:0.6;">
+            <span class="confirm-check">
+              <img src="assets/book/d10aedb42d20ed70.svg" alt="" width="20" height="20">
+            </span>
+          </div>
+          <h1>BOOKING CONFIRMED!</h1>
+          <p class="booking-sub">Thank you for choosing Sawantwadi Palace.<br>Your booking has been successfully confirmed.</p>
+
+          <div class="confirm-summary-box">
+            <div class="confirm-summary-left">
+              <img id="cf-img" src="assets/book/c956f908433597a2.png" alt="">
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+                  <strong id="cf-suite" style="font-family:var(--serif);font-size:18px;color:var(--dark);">MATSYA SUITE</strong>
+                  <span id="cf-badge" class="pill-tag-red">COURTYARD FACING</span>
+                </div>
+                <div style="font-size:13px;color:var(--dark);margin-bottom:4px;">
+                  <img src="assets/book/498930965b774abc.svg" alt="" width="12" height="12" style="vertical-align:-1px;margin-right:6px;">
+                  <span id="cf-dates">29 Oct 2026 – 31 Oct 2026</span>
+                </div>
+                <div style="font-size:12px;color:var(--muted);">
+                  <img src="assets/book/cf5bc1f6798300ba.svg" alt="" width="12" height="12" style="vertical-align:-1px;margin-right:6px;">
+                  <span id="cf-guests">2 Adults • Heritage Wing</span>
+                </div>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:10px;letter-spacing:0.8px;color:var(--muted);text-transform:uppercase;">BOOKING REFERENCE</div>
+              <div id="cf-ref" style="font-family:var(--serif);font-size:20px;font-weight:700;color:var(--dark);margin:4px 0 8px;">SWP25031234</div>
+              <div style="font-size:10px;letter-spacing:0.8px;color:var(--muted);text-transform:uppercase;">TOTAL AMOUNT PAID</div>
+              <div id="cf-total" style="font-family:var(--serif);font-size:22px;font-weight:700;color:var(--red);margin:2px 0 8px;">₹34,220</div>
+              <span class="pill-verified">• Confirmed</span>
+            </div>
+          </div>
+
+          <div class="confirm-actions-stack">
+            <a class="book-cta-solid" id="cf-view-link" href="manage-booking.html?ref=SWP-STE-8492">VIEW BOOKING DETAILS</a>
+            <div class="confirm-actions-row">
+              <button type="button" class="book-cta-outline" id="cf-download-btn">
+                <img src="assets/book/63d0e5bf2c7fa059.svg" alt="" width="12" height="12">
+                <span>DOWNLOAD CONFIRMATION</span>
+              </button>
+              <a class="book-cta-outline" href="manage-booking.html">
+                <img src="assets/book/2b74691ae8f5742d.svg" alt="" width="12" height="12">
+                <span>MANAGE BOOKING</span>
+              </a>
+            </div>
+          </div>
+          <p style="font-size:11px;color:var(--muted);margin:16px 0 0;">A confirmation voucher with check-in instructions has been dispatched to your email address.</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="brand">
+        <img class="logo" src="assets/img/logo-footer.png" alt="Sawantwadi Palace">
+        <p>An 18th-century sanctuary of art, royal heritage, and Konkan hospitality. Located in Sindhudurg, Maharashtra.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram"><img src="assets/icons/soc-instagram.svg" alt="" width="12.25" height="12.25"></a>
+          <a href="#" aria-label="Facebook"><img src="assets/icons/soc-facebook.svg" alt="" width="7.98" height="14"></a>
+          <a href="#" aria-label="YouTube"><img src="assets/icons/soc-youtube.svg" alt="" width="14.93" height="10.5"></a>
+          <a href="#" aria-label="Pinterest"><img src="assets/icons/soc-pinterest.svg" alt="" width="13.56" height="13.56"></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>EXPLORE</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="stay.html">Suites &amp; Stay</a></li>
+          <li><a href="dining.html">Culinary Journey</a></li>
+          <li><a href="weddings.html">Weddings &amp; Galas</a></li>
+          <li><a href="arts.html">Ganjifa Art</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>RESERVATIONS</h4>
+        <ul>
+          <li><a href="manage-booking.html">Manage Booking</a></li>
+          <li>Terms &amp; Conditions</li>
+          <li>Privacy Policy</li>
+          <li>Cancellation Policy</li>
+          <li>Heritage Etiquette</li>
+        </ul>
+      </div>
+      <div class="location">
+        <h4>LOCATION</h4>
+        <p>Sawantwadi Palace, NH17, Sindhudurg, Khasbiwada, Sawantwadi, Maharashtra 416510</p>
+        <div class="kv"><b>Email</b> &nbsp; &nbsp; : info@sawantwadipalace.com</div>
+        <div class="kv"><b>Mobile</b> : +91 9999999999</div>
+      </div>
+    </div>
+    <div class="copyright">© 2025 Sawantwadi Palace Boutique Art Hotel. All Rights Reserved.</div>
+  </footer>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="booking.js"></script>
+<script src="animations.js"></script>
+<script src="script.js"></script>
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var preSuite = params.get("suite");
+  var currentStep = 1;
+  var state = {
+    checkIn: "2026-10-29",
+    checkOut: "2026-10-31",
+    adults: 2,
+    children: 0,
+    suiteId: preSuite || "matsya",
+    payMethod: "card",
+    confirmedRecord: null
+  };
+
+  var stepperBtns = document.querySelectorAll("#stay-stepper .stay-step-tab");
+
+  function setStep(n) {
+    currentStep = n;
+    for (var i = 1; i <= 5; i++) {
+      var el = document.getElementById("stay-step-" + i);
+      if (el) el.classList.toggle("is-hidden", i !== n);
+    }
+    stepperBtns.forEach(function (btn) {
+      var s = Number(btn.getAttribute("data-step"));
+      btn.classList.toggle("is-active", s === n);
+      btn.classList.toggle("is-done", s < n);
+      var titleEl = btn.querySelector(".s-title");
+      if (titleEl) {
+        titleEl.textContent = titleEl.textContent.replace(/^[♦○✓]\s*/, (s === n ? "♦ " : (s < n ? "✓ " : "○ ")));
+      }
+    });
+    if (n === 2) renderSuites();
+    if (n === 3) renderStep3();
+    if (n === 4) renderStep4();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  stepperBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var target = Number(btn.getAttribute("data-step"));
+      if (target < currentStep && currentStep < 5) setStep(target);
+    });
+  });
+
+  function renderSuites() {
+    var nights = SWPBooking.diffNights(state.checkIn, state.checkOut);
+    document.getElementById("pill-dates-text").textContent =
+      SWPBooking.formatShortDate(state.checkIn) + " – " + SWPBooking.formatShortDate(state.checkOut) + " (" + nights + "N)";
+    document.getElementById("pill-guests-text").textContent =
+      state.adults + " Adult" + (state.adults > 1 ? "s" : "") + (state.children > 0 ? " • " + state.children + " Child" : "");
+
+    var grid = document.getElementById("suite-pick-grid");
+    grid.innerHTML = SWPBooking.SUITES.map(function (s) {
+      var selectedCls = s.id === state.suiteId ? " is-selected" : "";
+      return (
+        '<article class="suite-pick-card' + selectedCls + '">' +
+          '<div class="suite-pick-img"><img src="' + s.img + '" alt="' + s.name + '"></div>' +
+          '<div class="suite-pick-body">' +
+            '<h3>' + s.name.toUpperCase() + '</h3>' +
+            '<p class="suite-pick-tag">' + s.tagline + '</p>' +
+            '<div class="suite-chip-row">' +
+              '<span class="suite-chip"><img src="assets/book/3d45cd49e9dc6c3d.svg" alt="" width="11" height="10">' + s.bed + '</span>' +
+              '<span class="suite-chip"><img src="assets/book/9512d9ca1058bc04.svg" alt="" width="11" height="10">' + s.area + '</span>' +
+              '<span class="suite-chip"><img src="assets/book/1932b9632c48def6.svg" alt="" width="11" height="10">' + s.guests + ' Guests</span>' +
+            '</div>' +
+            '<div class="suite-pick-price-row">' +
+              '<div><span style="font-size:10px;letter-spacing:.7px;color:var(--muted);display:block;">STARTING FROM</span>' +
+              '<strong style="font-family:var(--serif);font-size:20px;color:var(--dark);">' + SWPBooking.formatINR(s.rate) + '</strong> <small style="color:var(--muted);">/ night</small></div>' +
+              '<span style="font-size:11px;color:var(--muted);">+ taxes &amp; fees</span>' +
+            '</div>' +
+            '<div class="suite-pick-actions">' +
+              '<a class="btn-outline-sm" href="' + s.detailUrl + '" target="_blank">VIEW DETAILS</a>' +
+              '<button type="button" class="btn-red-sm" data-pick-suite="' + s.id + '">SELECT SUITE</button>' +
+            '</div>' +
+          '</div>' +
+        '</article>'
+      );
+    }).join("");
+
+    grid.querySelectorAll("[data-pick-suite]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.suiteId = b.getAttribute("data-pick-suite");
+        setStep(3);
+      });
+    });
+  }
+
+  function buildSummaryHtml(includeAssurance) {
+    var suite = SWPBooking.getSuiteById(state.suiteId);
+    var nights = SWPBooking.diffNights(state.checkIn, state.checkOut);
+    var base = suite.rate * nights;
+    var tax = Math.round(base * 0.18);
+    var total = base + tax;
+    return (
+      '<div class="panel-sec-title" style="margin-bottom:14px;">' +
+        '<span>BOOKING SUMMARY</span>' +
+        '<span class="pill-tag-red">' + (includeAssurance ? (nights + " Nights Stay") : "CONFIRMED SUITE") + '</span>' +
+      '</div>' +
+      '<div class="summary-suite-row">' +
+        '<img src="' + suite.img + '" alt="' + suite.name + '">' +
+        '<div>' +
+          '<div style="font-size:10px;letter-spacing:.7px;color:var(--muted);">SAWANTWADI PALACE</div>' +
+          '<strong style="font-family:var(--serif);font-size:15px;color:var(--dark);display:block;">' + suite.name.toUpperCase() + '</strong>' +
+          '<span style="font-size:12px;color:var(--muted);">' + suite.view + '</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="summary-dates-grid">' +
+        '<div><span style="font-size:10px;color:var(--muted);display:block;">CHECK-IN</span><strong style="font-size:13px;color:var(--dark);">' + SWPBooking.formatShortDate(state.checkIn) + '</strong><br><small style="color:var(--muted);">From 2:00 PM</small></div>' +
+        '<div><span style="font-size:10px;color:var(--muted);display:block;">CHECK-OUT</span><strong style="font-size:13px;color:var(--dark);">' + SWPBooking.formatShortDate(state.checkOut) + '</strong><br><small style="color:var(--muted);">Until 11:00 AM</small></div>' +
+        '<div style="grid-column:1/-1;border-top:1px solid #e6dfd4;padding-top:8px;font-size:12px;color:var(--muted);">' +
+          nights + ' Night' + (nights > 1 ? 's' : '') + ' Stay • ' + state.adults + ' Adult' + (state.adults > 1 ? 's' : '') + (state.children > 0 ? ' • ' + state.children + ' Child' : '') +
+        '</div>' +
+      '</div>' +
+      '<div class="ledger-line"><span>' + suite.name + ' (' + nights + 'N × ' + SWPBooking.formatINR(suite.rate) + ')</span><strong>' + SWPBooking.formatINR(base) + '</strong></div>' +
+      '<div class="ledger-line"><span>Luxury GST (18%) &amp; Heritage Levies</span><strong>' + SWPBooking.formatINR(tax) + '</strong></div>' +
+      '<div class="ledger-line"><span>Palace Art Tour &amp; Breakfast</span><strong style="color:#047857;">COMPLIMENTARY</strong></div>' +
+      '<div class="ledger-total">' +
+        '<div><strong style="font-family:var(--serif);font-size:13px;display:block;">TOTAL AMOUNT</strong><small style="font-size:11px;color:var(--muted);">Includes all taxes and cess</small></div>' +
+        '<span class="amt">' + SWPBooking.formatINR(total) + '</span>' +
+      '</div>' +
+      '<div style="background:#f9f6f0;border:1px solid #ebe4d8;border-radius:6px;padding:12px;margin-top:16px;font-size:12px;color:var(--muted);">' +
+        '<strong style="color:var(--dark);">Free Cancellation</strong> up to 72 hours prior to check-in. Secured with 256-bit SSL encryption.' +
+      '</div>'
+    );
+  }
+
+  function renderGuestList() {
+    var totalGuests = Number(state.adults) + Number(state.children);
+    document.getElementById("staying-count-lbl").textContent = totalGuests + " Person" + (totalGuests > 1 ? "s" : "") + " Registered";
+    var primaryName = document.getElementById("gd-name").value || "Chawan Gurunath";
+    var idType = document.getElementById("gd-id-type").value;
+    var idNum = document.getElementById("gd-id-num").value || "XXXX-XXXX-4921";
+    var html =
+      '<div class="guest-box" style="display:flex;align-items:center;justify-content:space-between;gap:12px;">' +
+        '<div><strong style="font-size:13px;color:var(--dark);display:block;">Guest 1 (Primary Guest)</strong>' +
+        '<span style="font-size:12px;color:var(--muted);">' + primaryName + ' • ' + idType + ' (' + idNum + ')</span></div>' +
+        '<span class="pill-tag-red">LEAD RESIDENT</span>' +
+      '</div>';
+
+    for (var i = 2; i <= state.adults; i++) {
+      html +=
+        '<div class="guest-box">' +
+          '<div style="display:flex;justify-content:space-between;margin-bottom:10px;"><strong style="font-size:13px;color:var(--dark);">Guest ' + i + ' (Adult)</strong><span style="font-size:11px;color:var(--red);">* Required for Suite Check-in</span></div>' +
+          '<div class="form-grid-3">' +
+            '<div class="field-group"><label>GUEST ' + i + ' FULL NAME *</label><input class="field-input" type="text" value="Aditi Gurunath"></div>' +
+            '<div class="field-group"><label>AGE / RELATION</label><input class="field-input" type="text" value="35 yrs / Spouse"></div>' +
+            '<div class="field-group"><label>GOV ID TYPE</label><select class="field-select"><option>Aadhaar Card</option><option>Passport</option></select></div>' +
+          '</div>' +
+        '</div>';
+    }
+    for (var c = 1; c <= state.children; c++) {
+      html +=
+        '<div class="guest-box">' +
+          '<strong style="font-size:13px;color:var(--dark);display:block;margin-bottom:10px;">Child Guest ' + c + '</strong>' +
+          '<div class="form-grid-2">' +
+            '<div class="field-group"><label>CHILD FULL NAME</label><input class="field-input" type="text" placeholder="Child Name"></div>' +
+            '<div class="field-group"><label>AGE (YRS)</label><input class="field-input" type="number" min="0" max="11" value="6"></div>' +
+          '</div>' +
+        '</div>';
+    }
+    document.getElementById("dynamic-guest-list").innerHTML = html;
+  }
+
+  function renderStep3() {
+    document.getElementById("gd-adults").value = String(state.adults);
+    document.getElementById("gd-children").value = String(state.children);
+    renderGuestList();
+    document.getElementById("step3-summary").innerHTML = buildSummaryHtml(false);
+  }
+
+  function renderStep4() {
+    var suite = SWPBooking.getSuiteById(state.suiteId);
+    var nights = SWPBooking.diffNights(state.checkIn, state.checkOut);
+    var base = suite.rate * nights;
+    var total = base + Math.round(base * 0.18);
+    document.getElementById("step4-summary").innerHTML = buildSummaryHtml(true);
+    document.getElementById("btn-confirm-pay").textContent = "PAY " + SWPBooking.formatINR(total) + " & CONFIRM RESERVATION →";
+    document.getElementById("pay-cname").value = (document.getElementById("gd-name").value || "CHAWAN GURUNATH").toUpperCase();
+  }
+
+  document.getElementById("btn-check-avail").addEventListener("click", function () {
+    state.checkIn = document.getElementById("st-checkin").value || "2026-10-29";
+    state.checkOut = document.getElementById("st-checkout").value || "2026-10-31";
+    state.adults = Number(document.getElementById("st-adults").value || 2);
+    state.children = Number(document.getElementById("st-children").value || 0);
+    setStep(preSuite ? 3 : 2);
+  });
+
+  document.getElementById("btn-modify-dates").addEventListener("click", function () { setStep(1); });
+  document.getElementById("btn-back-to-2").addEventListener("click", function () { setStep(2); });
+  document.getElementById("btn-to-payment").addEventListener("click", function () {
+    if (!document.getElementById("gd-name").value.trim()) {
+      document.getElementById("gd-name").focus();
+      return;
+    }
+    setStep(4);
+  });
+  document.getElementById("btn-back-to-3").addEventListener("click", function () { setStep(3); });
+
+  document.getElementById("gd-adults").addEventListener("change", function (e) {
+    state.adults = Number(e.target.value);
+    renderGuestList();
+    document.getElementById("step3-summary").innerHTML = buildSummaryHtml(false);
+  });
+  document.getElementById("gd-children").addEventListener("change", function (e) {
+    state.children = Number(e.target.value);
+    renderGuestList();
+    document.getElementById("step3-summary").innerHTML = buildSummaryHtml(false);
+  });
+
+  document.querySelectorAll("#pay-methods .pay-method-card").forEach(function (card) {
+    card.addEventListener("click", function () {
+      state.payMethod = card.getAttribute("data-method");
+      document.querySelectorAll("#pay-methods .pay-method-card").forEach(function (c) {
+        c.classList.toggle("is-selected", c === card);
+      });
+      document.getElementById("pay-pane-card").classList.toggle("is-hidden", state.payMethod !== "card");
+      document.getElementById("pay-pane-upi").classList.toggle("is-hidden", state.payMethod !== "upi");
+      document.getElementById("pay-pane-wire").classList.toggle("is-hidden", state.payMethod !== "wire");
+    });
+  });
+
+  document.getElementById("btn-confirm-pay").addEventListener("click", function () {
+    if (!document.getElementById("pay-agree").checked) {
+      alert("Please agree to the Reservation Terms & Palace Cancellation Policy.");
+      return;
+    }
+    var suite = SWPBooking.getSuiteById(state.suiteId);
+    var nights = SWPBooking.diffNights(state.checkIn, state.checkOut);
+    var base = suite.rate * nights;
+    var tax = Math.round(base * 0.18);
+    var total = base + tax;
+    var ref = SWPBooking.generateRef("SWP-STE");
+    var guestName = document.getElementById("gd-name").value.trim() || "Chawan Gurunath";
+    var email = document.getElementById("gd-email").value.trim() || "contact@chawan.com";
+    var phone = (document.getElementById("gd-code").value || "+91") + " " + (document.getElementById("gd-phone").value.trim() || "98765 43210");
+    var notes = document.getElementById("gd-notes").value.trim();
+
+    var record = SWPBooking.create({
+      ref: ref,
+      type: "stay",
+      status: "upcoming",
+      statusLabel: "Confirmed • Upcoming Stay",
+      title: suite.name,
+      detailTitle: suite.detailTitle,
+      subtitle: suite.tagline + " Exquisite restored royal chamber with private heritage privileges.",
+      specs: suite.area + " • " + suite.view,
+      area: suite.area,
+      view: suite.view,
+      roomNo: suite.roomNo,
+      wing: suite.wing.toUpperCase(),
+      img: suite.img,
+      heroImg: suite.img,
+      checkIn: state.checkIn,
+      checkOut: state.checkOut,
+      checkInLabel: SWPBooking.formatShortDate(state.checkIn),
+      checkOutLabel: SWPBooking.formatShortDate(state.checkOut),
+      nights: nights,
+      adults: state.adults,
+      children: state.children,
+      guestsSummary: nights + " Night" + (nights > 1 ? "s" : "") + " • " + state.adults + " Adult" + (state.adults > 1 ? "s" : ""),
+      guestName: guestName,
+      phone: phone,
+      email: email,
+      baseAmount: base,
+      taxAmount: tax,
+      totalAmount: total,
+      paidAmount: state.payMethod === "wire" ? 0 : total,
+      balanceDue: state.payMethod === "wire" ? total : 0,
+      paymentMethod: state.payMethod === "upi" ? "UPI (" + (document.getElementById("pay-upi-id").value || "upi@okaxis") + ")" : (state.payMethod === "wire" ? "Palace Concierge Guarantee" : "Card Ending • 8829"),
+      txnId: "#TXN-" + Math.floor(10000000 + Math.random() * 89999999),
+      passId: "#VP-" + Math.floor(1000 + Math.random() * 8999),
+      createdAt: "TODAY",
+      preferences: {
+        bed: "King-size royal 4-poster bed with organic high-thread cotton linen.",
+        arrival: document.getElementById("gd-arrival").value,
+        occasion: notes || "Complimentary Royal High Tea & Ganjifa Tour scheduled."
+      }
+    });
+
+    state.confirmedRecord = record;
+    document.getElementById("cf-img").src = suite.img;
+    document.getElementById("cf-suite").textContent = suite.name.toUpperCase();
+    document.getElementById("cf-badge").textContent = suite.badge.toUpperCase();
+    document.getElementById("cf-dates").textContent = record.checkInLabel + " – " + record.checkOutLabel;
+    document.getElementById("cf-guests").textContent = record.adults + " Adults • " + suite.wing;
+    document.getElementById("cf-ref").textContent = record.ref;
+    document.getElementById("cf-total").textContent = SWPBooking.formatINR(record.totalAmount);
+    document.getElementById("cf-view-link").href = "manage-booking.html?ref=" + encodeURIComponent(record.ref);
+    setStep(5);
+  });
+
+  document.getElementById("cf-download-btn").addEventListener("click", function () {
+    SWPBooking.printVoucher(state.confirmedRecord);
+  });
+})();
+</script>
+</body>
+</html>
